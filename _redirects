@@ -1,2 +1,1 @@
-/privacy        /privacy.html   200
-/home           /               301
+# CF Pages strips .html automatically — /privacy serves privacy.html, no rule needed.
