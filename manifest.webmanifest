@@ -1,0 +1,17 @@
+{
+  "name": "OverbandIELTS",
+  "short_name": "OverbandIELTS",
+  "description": "IELTS prep for Indian students. 20 minutes a day. In your language.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBF4E8",
+  "theme_color": "#FBF4E8",
+  "icons": [
+    {
+      "src": "images/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
