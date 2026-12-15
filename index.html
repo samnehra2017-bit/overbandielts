@@ -87,7 +87,7 @@
           <span class="hero-eyebrow">New · Android app</span>
           <h1>Band 7 ka plan.<br><em>Roz 20 minute.</em></h1>
           <p class="hero-sub">
-            Chaar skills — Listening, Reading, Writing, Speaking. <strong>Hindi mein samjho, English mein practice.</strong> Phone pe chalta hai, roz 20 minute. Bilkul free, no signup.
+            Free IELTS tools and prep for Indian students — <strong>band score calculator, practice questions, Hindi mein explanations.</strong> An Android app too, if you want daily drills.
           </p>
           <div class="hero-cta">
             <a href="#get-the-app" class="btn btn-primary" aria-label="Get the OverbandIELTS Android app">
@@ -105,18 +105,43 @@
             <span><svg viewBox="0 0 24 24" fill="none"><path d="M12 22s8-7 8-13a8 8 0 00-16 0c0 6 8 13 8 13z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="9" r="2.5" stroke="currentColor" stroke-width="2"/></svg> Made in India</span>
           </div>
         </div>
-        <div class="hero-visual" aria-hidden="true">
-          <div class="hero-phone">
-            <div class="hero-phone-screen">
-              <div class="hp-eyebrow">Reading · Day 14</div>
-              <div class="hp-title">Pick the best heading for paragraph 3</div>
-              <div class="hp-card">Early signs of climate shift</div>
-              <div class="hp-card correct">✓ Regional food habits adapting</div>
-              <div class="hp-card">Trade routes in the 19th century</div>
-              <div class="hp-progress">
-                Daily goal · 12 of 20 min
-                <div class="hp-bar"><div class="hp-bar-fill"></div></div>
+        <div class="hero-visual">
+          <div class="calc-card" role="region" aria-labelledby="calc-title">
+            <div class="calc-head">
+              <p class="calc-eyebrow">Band score calculator</p>
+              <h2 id="calc-title" class="calc-title">Mock test ka raw score dalo</h2>
+            </div>
+            <div class="calc-tabs" role="tablist" aria-label="Test type">
+              <button class="calc-tab is-active" type="button" role="tab" data-mode="academic" aria-selected="true">Academic</button>
+              <button class="calc-tab" type="button" role="tab" data-mode="gt" aria-selected="false">General Training</button>
+            </div>
+            <div class="calc-rows">
+              <div class="calc-row">
+                <label class="calc-label" for="calc-l">Listening <span class="calc-unit">/ 40</span></label>
+                <input class="calc-input" type="number" id="calc-l" min="0" max="40" step="1" value="32" inputmode="numeric">
               </div>
+              <div class="calc-row">
+                <label class="calc-label" for="calc-r">Reading <span class="calc-unit">/ 40</span></label>
+                <input class="calc-input" type="number" id="calc-r" min="0" max="40" step="1" value="30" inputmode="numeric">
+              </div>
+              <div class="calc-row">
+                <label class="calc-label" for="calc-w">Writing <span class="calc-unit">band</span></label>
+                <input class="calc-input" type="number" id="calc-w" min="0" max="9" step="0.5" value="6.5" inputmode="decimal">
+              </div>
+              <div class="calc-row">
+                <label class="calc-label" for="calc-s">Speaking <span class="calc-unit">band</span></label>
+                <input class="calc-input" type="number" id="calc-s" min="0" max="9" step="0.5" value="7" inputmode="decimal">
+              </div>
+            </div>
+            <div class="calc-output" aria-live="polite">
+              <p class="calc-out-label">Your overall band</p>
+              <p class="calc-band" id="calc-overall">7.0</p>
+              <p class="calc-breakdown">
+                L <strong id="calc-lb">7.5</strong><span class="calc-sep">·</span>
+                R <strong id="calc-rb">7.0</strong><span class="calc-sep">·</span>
+                W <strong id="calc-wb">6.5</strong><span class="calc-sep">·</span>
+                S <strong id="calc-sb">7.0</strong>
+              </p>
             </div>
           </div>
         </div>
@@ -161,9 +186,9 @@
           <div class="instructor-portrait" aria-hidden="true">S</div>
           <div class="instructor-text">
             <span class="eyebrow" style="color:var(--accent);font-size:0.8rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase">Hi, I'm Sameer</span>
-            <h2>Built because the existing apps weren't built for us.</h2>
-            <p>Jitne bhi IELTS apps milte the — ya toh foreign publishers ke, ya ads se bhare, ya "pehle paisa do" bolte the. India ke students ko chahiye tha simple cheez: English practice, Hindi mein samjhana. Nobody did it properly, so I built it.</p>
-            <p>App free hai. No signup, no email, no "join premium" popups. Jo chahiye, use karo. Pasand aaye toh dost ko bata do — bas itna.</p>
+            <h2>I got 7. I want you to get 8.</h2>
+            <p>Apne IELTS prep ke time maine har app, har website, har YouTube channel try kiya — sab ya foreign publishers ke the, ya ads se bhare, ya "pehle paisa do" bolte the. India ke students ko chahiye tha simple cheez: English practice, Hindi mein samjhana. Toh maine khud banaya.</p>
+            <p>Site bhi free hai, app bhi. Band calculator, practice tools, Hindi mein explanations — sab yahaan. No signup, no email, no "join premium" popups. Pasand aaye toh dost ko bata do, bas itna.</p>
           </div>
         </div>
       </div>
@@ -244,6 +269,125 @@
     </div>
   </footer>
 
-  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    (function () {
+      // IELTS Listening (same for Academic and GT)
+      function listeningBand(raw) {
+        if (raw >= 39) return 9;
+        if (raw >= 37) return 8.5;
+        if (raw >= 35) return 8;
+        if (raw >= 32) return 7.5;
+        if (raw >= 30) return 7;
+        if (raw >= 26) return 6.5;
+        if (raw >= 23) return 6;
+        if (raw >= 18) return 5.5;
+        if (raw >= 16) return 5;
+        if (raw >= 13) return 4.5;
+        if (raw >= 10) return 4;
+        if (raw >= 8) return 3.5;
+        if (raw >= 6) return 3;
+        if (raw >= 4) return 2.5;
+        return 0;
+      }
+      // IELTS Reading — Academic
+      function readingAcademic(raw) {
+        if (raw >= 39) return 9;
+        if (raw >= 37) return 8.5;
+        if (raw >= 35) return 8;
+        if (raw >= 33) return 7.5;
+        if (raw >= 30) return 7;
+        if (raw >= 27) return 6.5;
+        if (raw >= 23) return 6;
+        if (raw >= 19) return 5.5;
+        if (raw >= 15) return 5;
+        if (raw >= 13) return 4.5;
+        if (raw >= 10) return 4;
+        if (raw >= 8) return 3.5;
+        if (raw >= 6) return 3;
+        if (raw >= 4) return 2.5;
+        return 0;
+      }
+      // IELTS Reading — General Training (harder scale)
+      function readingGT(raw) {
+        if (raw >= 40) return 9;
+        if (raw >= 39) return 8.5;
+        if (raw >= 37) return 8;
+        if (raw >= 36) return 7.5;
+        if (raw >= 34) return 7;
+        if (raw >= 32) return 6.5;
+        if (raw >= 30) return 6;
+        if (raw >= 27) return 5.5;
+        if (raw >= 23) return 5;
+        if (raw >= 19) return 4.5;
+        if (raw >= 15) return 4;
+        if (raw >= 12) return 3.5;
+        if (raw >= 9) return 3;
+        if (raw >= 6) return 2.5;
+        return 0;
+      }
+      // IELTS official rounding: avg rounded to nearest half band (half rounds up)
+      function roundBand(n) {
+        return Math.round(n * 2) / 2;
+      }
+      function clamp(n, min, max) { return Math.max(min, Math.min(max, n)); }
+      function clampBand(n) {
+        // Only valid whole/half bands 0–9
+        n = clamp(n, 0, 9);
+        return roundBand(n);
+      }
+      function fmt(n) { return (Math.round(n * 10) / 10).toFixed(1); }
+
+      var mode = 'academic';
+      var $l = document.getElementById('calc-l');
+      var $r = document.getElementById('calc-r');
+      var $w = document.getElementById('calc-w');
+      var $s = document.getElementById('calc-s');
+      var $overall = document.getElementById('calc-overall');
+      var $lb = document.getElementById('calc-lb');
+      var $rb = document.getElementById('calc-rb');
+      var $wb = document.getElementById('calc-wb');
+      var $sb = document.getElementById('calc-sb');
+      var tabs = document.querySelectorAll('.calc-tab');
+
+      function recalc() {
+        var lRaw = clamp(parseInt($l.value, 10) || 0, 0, 40);
+        var rRaw = clamp(parseInt($r.value, 10) || 0, 0, 40);
+        var wB = clampBand(parseFloat($w.value) || 0);
+        var sB = clampBand(parseFloat($s.value) || 0);
+
+        var lB = listeningBand(lRaw);
+        var rB = mode === 'gt' ? readingGT(rRaw) : readingAcademic(rRaw);
+
+        var overall = roundBand((lB + rB + wB + sB) / 4);
+
+        $lb.textContent = fmt(lB);
+        $rb.textContent = fmt(rB);
+        $wb.textContent = fmt(wB);
+        $sb.textContent = fmt(sB);
+        $overall.textContent = fmt(overall);
+      }
+
+      [$l, $r, $w, $s].forEach(function (el) {
+        el.addEventListener('input', recalc);
+        el.addEventListener('change', recalc);
+      });
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          mode = tab.getAttribute('data-mode');
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          recalc();
+        });
+      });
+
+      recalc();
+    })();
+  </script>
 </body>
 </html>

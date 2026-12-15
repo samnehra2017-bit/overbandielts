@@ -157,34 +157,94 @@ strong { color: var(--ink); font-weight: 600; }
   display: flex; align-items: center; justify-content: center;
   padding: 24px;
 }
-.hero-phone {
+/* Band score calculator (hero widget) */
+.calc-card {
   background: var(--surface);
-  border-radius: 28px;
-  padding: 18px;
+  border-radius: 22px;
+  padding: 22px;
   border: 1px solid var(--border);
   box-shadow: var(--shadow-lg);
-  max-width: 320px;
+  max-width: 380px;
   width: 100%;
 }
-.hero-phone-screen {
-  background: var(--bg-soft);
-  border-radius: 18px;
-  padding: 20px;
-  min-height: 420px;
-  display: flex; flex-direction: column;
+.calc-eyebrow {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em;
+  color: var(--accent); text-transform: uppercase; margin: 0 0 4px;
 }
-.hp-eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; color: var(--ink-mute); text-transform: uppercase; margin-bottom: 8px; }
-.hp-title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--ink); margin-bottom: 14px; line-height: 1.2; }
-.hp-card {
-  background: #fff; border-radius: 12px; padding: 14px;
-  border: 1px solid var(--border);
-  margin-bottom: 10px;
-  font-size: 0.95rem; color: var(--ink);
+.calc-title {
+  font-family: var(--font-display); font-size: 1.15rem; font-weight: 700;
+  color: var(--ink); margin: 0 0 14px; line-height: 1.25; letter-spacing: -0.015em;
 }
-.hp-card.correct { background: rgba(37, 160, 112, 0.1); border-color: rgba(37, 160, 112, 0.3); color: #1f7a56; font-weight: 600; }
-.hp-progress { margin-top: auto; padding-top: 16px; font-size: 0.8rem; color: var(--ink-mute); }
-.hp-bar { height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; margin-top: 6px; }
-.hp-bar-fill { height: 100%; width: 62%; background: var(--accent); border-radius: 999px; }
+.calc-tabs {
+  display: inline-flex; gap: 4px; padding: 4px;
+  background: var(--bg-soft); border-radius: 999px;
+  margin-bottom: 14px;
+}
+.calc-tab {
+  appearance: none; border: 0; background: transparent;
+  padding: 7px 14px; border-radius: 999px;
+  font: 600 0.82rem/1 var(--font-body); color: var(--ink-soft);
+  cursor: pointer; transition: background 0.15s ease, color 0.15s ease;
+}
+.calc-tab:hover { color: var(--ink); }
+.calc-tab.is-active {
+  background: var(--surface); color: var(--accent);
+  box-shadow: 0 1px 3px rgba(28, 37, 65, 0.1);
+}
+.calc-rows { display: grid; gap: 10px; }
+.calc-row {
+  display: grid; grid-template-columns: 1fr 86px; align-items: center;
+  gap: 12px;
+  background: var(--bg-soft); border-radius: 12px; padding: 10px 14px;
+}
+.calc-label {
+  font-size: 0.95rem; font-weight: 600; color: var(--ink);
+}
+.calc-unit {
+  font-weight: 500; color: var(--ink-mute); font-size: 0.82rem; margin-left: 4px;
+}
+.calc-input {
+  appearance: none; -moz-appearance: textfield;
+  background: #fff; border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px;
+  font: 600 1rem/1 var(--font-body); color: var(--ink);
+  text-align: center; width: 100%;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.calc-input:focus {
+  outline: none; border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-tint);
+}
+.calc-input::-webkit-outer-spin-button,
+.calc-input::-webkit-inner-spin-button {
+  -webkit-appearance: none; margin: 0;
+}
+.calc-output {
+  margin-top: 14px; padding: 16px;
+  background: var(--ink); color: var(--bg);
+  border-radius: 14px; text-align: center;
+}
+.calc-out-label {
+  margin: 0 0 4px; font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: rgba(251, 244, 232, 0.7);
+}
+.calc-band {
+  margin: 0 0 6px; font-family: var(--font-display);
+  font-size: 3rem; font-weight: 800; color: var(--bg);
+  line-height: 1; letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.calc-breakdown {
+  margin: 0; font-size: 0.82rem; color: rgba(251, 244, 232, 0.72);
+  font-variant-numeric: tabular-nums;
+}
+.calc-breakdown strong {
+  color: var(--bg); font-weight: 700;
+}
+.calc-sep {
+  display: inline-block; padding: 0 6px; color: rgba(251, 244, 232, 0.35);
+}
 
 @media (min-width: 820px) {
   .hero { padding: 72px 0 80px; }
