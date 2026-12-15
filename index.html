@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
 
   <script type="application/ld+json">
   {
@@ -175,6 +175,53 @@
             <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M9 11V7a3 3 0 016 0v4M5 11h14v10H5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             <h3>Private by default</h3>
             <p>Recordings, essays, mistakes — sab tumhare phone mein, humko kuch nahi jaata. Internet sirf ads ke liye.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Try it</span>
+          <h2>Quick English level check</h2>
+          <p>7 vocabulary questions, roughly a minute. Get an estimated band.</p>
+        </div>
+        <div class="quiz-card" aria-live="polite">
+          <!-- Start state -->
+          <div class="quiz-stage" id="quiz-stage-start">
+            <div class="quiz-start-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" width="40" height="40">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                <path d="M9.5 9a2.5 2.5 0 015 0c0 1.5-2.5 2-2.5 3.5M12 17v.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="quiz-start-title">Ready?</h3>
+            <p class="quiz-start-sub">Pick the best word for each sentence. We'll estimate your band at the end.</p>
+            <button class="btn btn-primary" id="quiz-start-btn" type="button">Start the quiz</button>
+            <p class="quiz-disclaimer">Vocabulary + comprehension sample — rough estimate only, not a real IELTS score.</p>
+          </div>
+          <!-- Live state -->
+          <div class="quiz-stage" id="quiz-stage-live" hidden>
+            <div class="quiz-progress">
+              <span class="quiz-progress-text"><span id="quiz-num">1</span> of 7</span>
+              <div class="quiz-bar" aria-hidden="true"><div class="quiz-bar-fill" id="quiz-bar-fill"></div></div>
+            </div>
+            <p class="quiz-question" id="quiz-question"></p>
+            <div class="quiz-options" id="quiz-options" role="group" aria-label="Answer choices"></div>
+            <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
+          </div>
+          <!-- Result state -->
+          <div class="quiz-stage" id="quiz-stage-result" hidden>
+            <p class="quiz-result-label">Estimated band</p>
+            <p class="quiz-result-band" id="quiz-result-band">—</p>
+            <p class="quiz-result-score"><span id="quiz-result-correct">0</span> out of 7 correct</p>
+            <p class="quiz-result-verdict" id="quiz-result-verdict"></p>
+            <div class="quiz-result-actions">
+              <button class="btn btn-ghost" id="quiz-restart-btn" type="button">Try again</button>
+              <a class="btn btn-primary" href="#get-the-app">Get daily practice</a>
+            </div>
+            <p class="quiz-disclaimer">Based on a 7-question vocabulary sample. For a real estimate, take a full mock test.</p>
           </div>
         </div>
       </div>
@@ -387,6 +434,170 @@
       });
 
       recalc();
+    })();
+
+    // ---------- Vocab quiz ----------
+    (function () {
+      var questions = [
+        {
+          q: 'After running for an hour, I was completely ___.',
+          options: ['exhausted', 'satisfied', 'furious', 'confused'],
+          answer: 0
+        },
+        {
+          q: 'The meeting has been ___ to next Monday because of the holiday.',
+          options: ['postponed', 'abandoned', 'repeated', 'shortened'],
+          answer: 0
+        },
+        {
+          q: 'She managed to ___ a solution to the complex problem.',
+          options: ['come up with', 'give up on', 'look down on', 'put up with'],
+          answer: 0
+        },
+        {
+          q: 'Despite the clear evidence, he ___ to admit he was wrong.',
+          options: ['refused', 'allowed', 'promised', 'encouraged'],
+          answer: 0
+        },
+        {
+          q: 'The company’s profits have ___ since the pandemic, leading to several layoffs.',
+          options: ['plummeted', 'soared', 'stabilised', 'doubled'],
+          answer: 0
+        },
+        {
+          q: 'The scientist’s claims were later ___ by rigorous experiments.',
+          options: ['corroborated', 'overlooked', 'disproved', 'abandoned'],
+          answer: 0
+        },
+        {
+          q: 'Her writing style is remarkably ___, rich with vivid imagery and precise detail.',
+          options: ['evocative', 'plain', 'brief', 'standard'],
+          answer: 0
+        }
+      ];
+
+      // Shuffle an array (Fisher-Yates)
+      function shuffle(arr) {
+        for (var i = arr.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+        }
+        return arr;
+      }
+      // Each question's options shuffled once at init; track the index of the correct one.
+      var shuffled = questions.map(function (q) {
+        var opts = q.options.map(function (text, idx) { return { text: text, correct: idx === q.answer }; });
+        shuffle(opts);
+        return { q: q.q, options: opts };
+      });
+
+      var state = { i: 0, correct: 0, locked: false };
+
+      var $start = document.getElementById('quiz-stage-start');
+      var $live = document.getElementById('quiz-stage-live');
+      var $result = document.getElementById('quiz-stage-result');
+      var $num = document.getElementById('quiz-num');
+      var $bar = document.getElementById('quiz-bar-fill');
+      var $question = document.getElementById('quiz-question');
+      var $options = document.getElementById('quiz-options');
+      var $feedback = document.getElementById('quiz-feedback');
+      var $band = document.getElementById('quiz-result-band');
+      var $correct = document.getElementById('quiz-result-correct');
+      var $verdict = document.getElementById('quiz-result-verdict');
+
+      function show(stage) {
+        $start.hidden = stage !== 'start';
+        $live.hidden = stage !== 'live';
+        $result.hidden = stage !== 'result';
+      }
+
+      function renderQuestion() {
+        var cur = shuffled[state.i];
+        $num.textContent = state.i + 1;
+        $bar.style.width = ((state.i) / shuffled.length * 100) + '%';
+        $question.textContent = cur.q;
+        $feedback.textContent = '';
+        $feedback.className = 'quiz-feedback';
+        $options.innerHTML = '';
+        state.locked = false;
+        cur.options.forEach(function (opt, idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-option';
+          btn.textContent = opt.text;
+          btn.addEventListener('click', function () { pick(btn, opt.correct); });
+          $options.appendChild(btn);
+        });
+      }
+
+      function pick(btn, isCorrect) {
+        if (state.locked) return;
+        state.locked = true;
+        var all = $options.querySelectorAll('.quiz-option');
+        all.forEach(function (b) { b.disabled = true; });
+        if (isCorrect) {
+          btn.classList.add('is-correct');
+          state.correct++;
+          $feedback.textContent = 'Correct!';
+          $feedback.classList.add('is-correct');
+        } else {
+          btn.classList.add('is-wrong');
+          // Highlight the right one
+          all.forEach(function (b, i) {
+            if (shuffled[state.i].options[i].correct) b.classList.add('is-correct');
+          });
+          $feedback.textContent = 'Not quite.';
+          $feedback.classList.add('is-wrong');
+        }
+        $bar.style.width = ((state.i + 1) / shuffled.length * 100) + '%';
+        setTimeout(next, 900);
+      }
+
+      function next() {
+        state.i++;
+        if (state.i >= shuffled.length) {
+          finish();
+        } else {
+          renderQuestion();
+        }
+      }
+
+      function estimateBand(correct, total) {
+        // 7-question scale, calibrated roughly to IELTS reading bands
+        var map = { 7: 8.5, 6: 8.0, 5: 7.0, 4: 6.5, 3: 6.0, 2: 5.0, 1: 4.5, 0: 4.0 };
+        return map[correct] !== undefined ? map[correct] : 4.0;
+      }
+
+      function verdictFor(band) {
+        if (band >= 8) return 'Strong vocabulary. Focus on test strategy and Writing / Speaking to reach Band 8+.';
+        if (band >= 7) return 'Solid Band 7 range. Push high-level vocab and formal collocations for Band 8.';
+        if (band >= 6) return 'Comfortable intermediate. More exposure to academic vocab and phrasal verbs will lift you to 7.';
+        if (band >= 5) return 'Building the base. Daily vocab practice + simple reading will move you up a band in a few months.';
+        return 'Early stage. Start with daily reading and a vocabulary-a-day habit before mock tests.';
+      }
+
+      function finish() {
+        var band = estimateBand(state.correct, shuffled.length);
+        $band.textContent = band.toFixed(1);
+        $correct.textContent = state.correct;
+        $verdict.textContent = verdictFor(band);
+        show('result');
+      }
+
+      document.getElementById('quiz-start-btn').addEventListener('click', function () {
+        state.i = 0;
+        state.correct = 0;
+        show('live');
+        renderQuestion();
+      });
+      document.getElementById('quiz-restart-btn').addEventListener('click', function () {
+        // Reshuffle answer order for a fresh feel
+        shuffled.forEach(function (q) { shuffle(q.options); });
+        state.i = 0;
+        state.correct = 0;
+        show('live');
+        renderQuestion();
+      });
     })();
   </script>
 </body>
