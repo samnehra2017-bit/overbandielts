@@ -629,6 +629,236 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
   border-radius: 999px;
 }
 
+/* ---------- Tool switcher (3 tabs variant) ---------- */
+
+.tool-switcher--3 { grid-template-columns: 1fr 1fr 1fr; }
+.tool-switcher--3 .tool-tab { font-size: 0.82rem; padding: 10px 10px; }
+
+/* ---------- Exam Plan tab ---------- */
+
+.plan-stage { display: flex; flex-direction: column; }
+.plan-stage[hidden] { display: none; }
+.plan-head { margin-bottom: 12px; }
+.plan-eyebrow {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em;
+  color: var(--accent); text-transform: uppercase; margin: 0 0 4px;
+}
+.plan-title {
+  font-family: var(--font-display); font-size: 1.15rem; font-weight: 700;
+  color: var(--ink); margin: 0 0 4px; line-height: 1.25; letter-spacing: -0.015em;
+}
+
+.plan-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.plan-field-label {
+  font-size: 0.82rem; font-weight: 600; color: var(--ink);
+}
+.plan-input {
+  appearance: none;
+  background: var(--bg-soft); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 12px;
+  font: 600 0.98rem/1.1 var(--font-body); color: var(--ink);
+  width: 100%;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.plan-input:focus {
+  outline: none; border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-tint);
+}
+.plan-radio-group {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+}
+.plan-radio {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 12px; border: 1px solid var(--border);
+  border-radius: 10px; background: var(--bg-soft);
+  font: 600 0.9rem/1.1 var(--font-body); color: var(--ink);
+  cursor: pointer;
+}
+.plan-radio input {
+  accent-color: var(--accent);
+}
+.plan-radio:has(input:checked) {
+  border-color: var(--accent); color: var(--accent); background: var(--accent-tint);
+}
+.plan-save-btn { margin-top: 4px; justify-content: center; }
+.plan-note {
+  font-size: 0.78rem; color: var(--ink-mute); margin: 10px 0 0; text-align: center;
+}
+
+/* Plan dashboard */
+.plan-dash-count {
+  background: var(--ink); color: var(--bg);
+  border-radius: 14px; padding: 18px; text-align: center;
+  margin-bottom: 14px;
+}
+.plan-dash-num {
+  font-family: var(--font-display); font-size: 3.4rem; font-weight: 800;
+  color: var(--bg); line-height: 1; margin: 0;
+  font-variant-numeric: tabular-nums; letter-spacing: -0.03em;
+}
+.plan-dash-unit {
+  margin: 4px 0 0; font-size: 0.82rem; font-weight: 600;
+  color: rgba(251, 244, 232, 0.75); letter-spacing: 0.04em;
+}
+.plan-stats {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  margin-bottom: 14px;
+}
+.plan-stats .plan-stat:nth-child(3) {
+  grid-column: 1 / -1;
+}
+.plan-stat {
+  background: var(--bg-soft); border: 1px solid var(--border);
+  border-radius: 12px; padding: 10px 12px;
+}
+.plan-stat-label {
+  margin: 0 0 2px; font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.08em; color: var(--ink-mute); text-transform: uppercase;
+}
+.plan-stat-value {
+  margin: 0; font: 700 0.98rem/1.2 var(--font-body); color: var(--ink);
+}
+.plan-daily {
+  background: var(--bg-soft); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px; margin-bottom: 10px;
+}
+.plan-daily-label {
+  margin: 0 0 4px; font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.08em; color: var(--ink-mute); text-transform: uppercase;
+}
+.plan-daily-value {
+  margin: 0 0 6px;
+  font-family: var(--font-display); color: var(--ink);
+  display: flex; align-items: baseline; gap: 6px;
+}
+.plan-daily-value strong {
+  font-size: 2rem; font-weight: 800; letter-spacing: -0.02em;
+  color: var(--accent); font-variant-numeric: tabular-nums;
+}
+.plan-daily-unit {
+  font-size: 0.86rem; font-weight: 600; color: var(--ink-soft);
+}
+.plan-daily-note {
+  margin: 0; font-size: 0.88rem; color: var(--ink-soft); line-height: 1.4;
+}
+.plan-edit-btn { justify-content: center; }
+
+/* ---------- Practice / Exam modes section ---------- */
+
+#modes { background: var(--bg-soft); }
+.modes-grid {
+  display: grid; gap: 16px;
+  grid-template-columns: 1fr;
+  max-width: 900px; margin: 0 auto;
+}
+@media (min-width: 720px) {
+  .modes-grid { grid-template-columns: 1fr 1fr; }
+}
+.mode-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px; box-shadow: var(--shadow-sm);
+}
+.mode-card--alt { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.mode-card--alt h3, .mode-card--alt .mode-sub { color: var(--bg); }
+.mode-card--alt .mode-list { color: rgba(251, 244, 232, 0.85); }
+.mode-card--alt .mode-icon { background: rgba(251, 244, 232, 0.12); color: var(--bg); }
+.mode-head {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 4px;
+}
+.mode-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: var(--accent-tint); color: var(--accent);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.mode-card h3 {
+  font-family: var(--font-display); font-size: 1.3rem; margin: 0;
+}
+.mode-sub {
+  margin: 0 0 12px; color: var(--ink-soft); font-size: 0.98rem;
+}
+.mode-list {
+  margin: 0; padding-left: 20px;
+  display: flex; flex-direction: column; gap: 6px;
+  color: var(--ink-soft);
+}
+.mode-list li { font-size: 0.95rem; line-height: 1.5; }
+
+/* ---------- IELTS basics ---------- */
+
+#ielts-basics { background: var(--bg); }
+.basics-grid {
+  display: grid; gap: 14px;
+  grid-template-columns: 1fr;
+  max-width: 980px; margin: 0 auto;
+}
+@media (min-width: 640px) { .basics-grid { grid-template-columns: 1fr 1fr; } }
+.basic {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 22px;
+}
+.basic-num {
+  font-family: var(--font-display); font-size: 1.6rem; font-weight: 800;
+  color: var(--accent); line-height: 1; margin: 0 0 8px;
+  letter-spacing: -0.02em;
+}
+.basic h3 { margin: 0 0 6px; font-size: 1.1rem; }
+.basic p { margin: 0; font-size: 0.95rem; color: var(--ink-soft); line-height: 1.55; }
+
+/* ---------- Paraphrase drill ---------- */
+
+#paraphrase { background: var(--bg-soft); }
+.paraphrase-card {
+  max-width: 780px; margin: 0 auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px; box-shadow: var(--shadow-sm);
+}
+@media (min-width: 640px) { .paraphrase-card { padding: 32px; } }
+.paraphrase-og {
+  background: var(--ink); color: var(--bg);
+  border-radius: 14px; padding: 18px 20px; margin-bottom: 18px;
+}
+.paraphrase-og-label {
+  margin: 0 0 6px; font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: rgba(251, 244, 232, 0.65);
+}
+.paraphrase-og-text {
+  margin: 0; font-family: var(--font-display);
+  font-size: 1.1rem; font-weight: 600; line-height: 1.4;
+  color: var(--bg);
+}
+@media (min-width: 640px) { .paraphrase-og-text { font-size: 1.25rem; } }
+
+.paraphrase-techs {
+  display: flex; flex-direction: column; gap: 14px; margin-bottom: 18px;
+}
+.paraphrase-tech {
+  background: var(--bg-soft); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px;
+}
+.paraphrase-tech-label {
+  display: flex; align-items: center; gap: 10px;
+  margin: 0 0 6px; font-size: 0.82rem; font-weight: 700;
+  color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em;
+}
+.paraphrase-tech-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  font-size: 0.72rem; font-weight: 800;
+}
+.paraphrase-tech-text {
+  margin: 0 0 4px; font-size: 1rem; font-weight: 500; color: var(--ink); line-height: 1.5;
+}
+.paraphrase-tech-hint {
+  margin: 0; font-size: 0.82rem; color: var(--ink-mute); line-height: 1.45;
+}
+.paraphrase-next {
+  display: inline-flex; width: auto;
+}
+
 /* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {

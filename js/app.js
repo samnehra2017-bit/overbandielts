@@ -141,22 +141,31 @@
       $overall.textContent = fmt(overall);
     }
 
+    function selectMode(m) {
+      mode = m === 'gt' ? 'gt' : 'academic';
+      ctabs.forEach(function (t) {
+        var active = t.getAttribute('data-mode') === mode;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      recalc();
+    }
+
     [$l, $r, $w, $s].forEach(function (el) {
       el.addEventListener('input', recalc);
       el.addEventListener('change', recalc);
     });
     ctabs.forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        mode = tab.getAttribute('data-mode');
-        ctabs.forEach(function (t) {
-          var active = t === tab;
-          t.classList.toggle('is-active', active);
-          t.setAttribute('aria-selected', active ? 'true' : 'false');
-        });
-        recalc();
-      });
+      tab.addEventListener('click', function () { selectMode(tab.getAttribute('data-mode')); });
     });
-    recalc();
+
+    // Default to the test type from the user's saved plan, if any.
+    var goal = LS.get('overband.goal', null);
+    if (goal && (goal.testType === 'academic' || goal.testType === 'gt')) {
+      selectMode(goal.testType);
+    } else {
+      recalc();
+    }
   })();
 
   // ---------------------------------------------------------------------
@@ -367,5 +376,155 @@
     $('qreview-next').addEventListener('click', goNextQuiz);
 
     renderPicker();
+  })();
+
+  // ---------------------------------------------------------------------
+  // Exam Plan (goal setup + countdown dashboard)
+  // ---------------------------------------------------------------------
+  (function () {
+    var $setup = $('pstage-setup');
+    var $dash = $('pstage-dash');
+    if (!$setup || !$dash) return;
+
+    var $date = $('plan-date');
+    var $target = $('plan-target');
+    var $saveBtn = $('plan-save');
+    var $editBtn = $('plan-edit');
+
+    var $dashDays = $('pdash-days');
+    var $dashDaysUnit = $('pdash-days-unit');
+    var $dashTarget = $('pdash-target');
+    var $dashType = $('pdash-type');
+    var $dashDate = $('pdash-date');
+    var $dashMin = $('pdash-minutes');
+    var $dashNote = $('pdash-note');
+
+    function todayMidnight() {
+      var d = new Date();
+      d.setHours(0, 0, 0, 0);
+      return d;
+    }
+    function daysBetween(fromDate, toDateStr) {
+      if (!toDateStr) return null;
+      var to = new Date(toDateStr + 'T00:00:00');
+      if (isNaN(to.getTime())) return null;
+      var ms = to - fromDate;
+      return Math.round(ms / 86400000);
+    }
+    function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+    function prettyDate(iso) {
+      var d = new Date(iso + 'T00:00:00');
+      if (isNaN(d.getTime())) return iso;
+      var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      return d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+    }
+    function recommendedMinutes(daysLeft) {
+      if (daysLeft == null || daysLeft <= 0) return { min: 60, note: 'Exam day is here or past. Focus on calming review, not new material.' };
+      if (daysLeft <= 7) return { min: 60, note: 'Final week. One full mock test every 2 days plus targeted drills.' };
+      if (daysLeft <= 14) return { min: 45, note: 'Two weeks out. Alternate skills daily, one mock test every 3 days.' };
+      if (daysLeft <= 30) return { min: 30, note: 'A month to go. Rotate through all 4 skills across the week.' };
+      if (daysLeft <= 60) return { min: 25, note: 'Steady runway. Build habit, one skill deep per day.' };
+      if (daysLeft <= 90) return { min: 20, note: 'Plenty of time. Small daily sessions compound well.' };
+      return { min: 15, note: 'Lots of time. Focus on habit first, intensity later.' };
+    }
+
+    function showSetup() { $setup.hidden = false; $dash.hidden = true; }
+    function showDash() { $setup.hidden = true; $dash.hidden = false; }
+
+    function renderFromGoal(goal) {
+      if (!goal) { showSetup(); return; }
+      var daysLeft = daysBetween(todayMidnight(), goal.examDate);
+      if (daysLeft == null) { showSetup(); return; }
+
+      var absDays = Math.abs(daysLeft);
+      $dashDays.textContent = absDays;
+      $dashDaysUnit.textContent = daysLeft > 0 ? (daysLeft === 1 ? 'day to go' : 'days to go')
+                                               : daysLeft === 0 ? 'exam is today' : (absDays === 1 ? 'day ago' : 'days ago');
+      $dashTarget.textContent = Number(goal.targetBand).toFixed(1);
+      $dashType.textContent = goal.testType === 'gt' ? 'General Training' : 'Academic';
+      $dashDate.textContent = prettyDate(goal.examDate);
+
+      var rec = recommendedMinutes(daysLeft);
+      $dashMin.textContent = rec.min;
+      $dashNote.textContent = rec.note;
+      showDash();
+    }
+
+    function loadGoal() { return LS.get('overband.goal', null); }
+
+    function save() {
+      var dateVal = $date.value;
+      var targetVal = parseFloat($target.value);
+      var typeRadio = document.querySelector('input[name="plan-type"]:checked');
+      var typeVal = typeRadio ? typeRadio.value : 'academic';
+      if (!dateVal) { $date.focus(); return; }
+      if (isNaN(targetVal)) { $target.focus(); return; }
+      var goal = { examDate: dateVal, targetBand: targetVal, testType: typeVal, setAt: Date.now() };
+      LS.set('overband.goal', goal);
+      renderFromGoal(goal);
+    }
+
+    function startEdit() {
+      var g = loadGoal();
+      if (g) {
+        $date.value = g.examDate;
+        $target.value = Number(g.targetBand).toFixed(1);
+        var radio = document.querySelector('input[name="plan-type"][value="' + g.testType + '"]');
+        if (radio) radio.checked = true;
+      }
+      showSetup();
+    }
+
+    // Set min date for the picker to today so past dates can't be chosen on first run.
+    (function initDateMin() {
+      var d = new Date();
+      $date.min = d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+    })();
+
+    $saveBtn.addEventListener('click', save);
+    $editBtn.addEventListener('click', startEdit);
+
+    renderFromGoal(loadGoal());
+  })();
+
+  // ---------------------------------------------------------------------
+  // Paraphrase drill (uses window.OB_PARAPHRASE)
+  // ---------------------------------------------------------------------
+  (function () {
+    var samples = window.OB_PARAPHRASE || [];
+    if (!samples.length) return;
+    var $og = $('pp-original');
+    var $syn = $('pp-syn');
+    var $voice = $('pp-voice');
+    var $nom = $('pp-nom');
+    var $nextBtn = $('pp-next');
+    if (!$og || !$nextBtn) return;
+
+    var order = shuffleCopy(samples.map(function (_, i) { return i; }));
+    var pos = 0;
+
+    function shuffleCopy(arr) {
+      var copy = arr.slice();
+      for (var i = copy.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = copy[i]; copy[i] = copy[j]; copy[j] = t;
+      }
+      return copy;
+    }
+
+    function render() {
+      var s = samples[order[pos]];
+      $og.textContent = s.original;
+      $syn.textContent = s.synonym;
+      $voice.textContent = s.voice;
+      $nom.textContent = s.nominal;
+    }
+    function next() {
+      pos = (pos + 1) % order.length;
+      if (pos === 0) order = shuffleCopy(samples.map(function (_, i) { return i; }));
+      render();
+    }
+    $nextBtn.addEventListener('click', next);
+    render();
   })();
 })();

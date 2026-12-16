@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=6">
 
   <script type="application/ld+json">
   {
@@ -107,9 +107,10 @@
         </div>
         <div class="hero-visual">
           <div class="tool-card">
-            <div class="tool-switcher" role="tablist" aria-label="Pick a tool">
-              <button class="tool-tab is-active" type="button" role="tab" data-tool="calc" aria-selected="true">Band Calculator</button>
+            <div class="tool-switcher tool-switcher--3" role="tablist" aria-label="Pick a tool">
+              <button class="tool-tab is-active" type="button" role="tab" data-tool="calc" aria-selected="true">Band Calc</button>
               <button class="tool-tab" type="button" role="tab" data-tool="quiz" aria-selected="false">Vocab Quiz</button>
+              <button class="tool-tab" type="button" role="tab" data-tool="plan" aria-selected="false">Exam Plan</button>
             </div>
 
             <!-- Band calculator panel -->
@@ -189,6 +190,72 @@
                 </div>
               </div>
             </div>
+
+            <!-- Exam Plan panel -->
+            <div class="tool-panel" data-tool="plan" role="tabpanel" hidden>
+              <!-- Setup state -->
+              <div class="plan-stage" id="pstage-setup">
+                <div class="plan-head">
+                  <p class="plan-eyebrow">Set your goal</p>
+                  <h2 class="plan-title">3 things. We'll track the countdown.</h2>
+                </div>
+                <div class="plan-field">
+                  <label class="plan-field-label" for="plan-date">Exam date</label>
+                  <input class="plan-input" type="date" id="plan-date">
+                </div>
+                <div class="plan-field">
+                  <label class="plan-field-label" for="plan-target">Target band (overall)</label>
+                  <select class="plan-input" id="plan-target">
+                    <option>5.0</option><option>5.5</option><option>6.0</option>
+                    <option selected>6.5</option>
+                    <option>7.0</option><option>7.5</option><option>8.0</option>
+                    <option>8.5</option><option>9.0</option>
+                  </select>
+                </div>
+                <div class="plan-field">
+                  <span class="plan-field-label">Test type</span>
+                  <div class="plan-radio-group" role="radiogroup" aria-label="Test type">
+                    <label class="plan-radio">
+                      <input type="radio" name="plan-type" value="academic" checked>
+                      <span>Academic</span>
+                    </label>
+                    <label class="plan-radio">
+                      <input type="radio" name="plan-type" value="gt">
+                      <span>General Training</span>
+                    </label>
+                  </div>
+                </div>
+                <button class="btn btn-primary plan-save-btn" type="button" id="plan-save">Save my plan</button>
+                <p class="plan-note">Saved on your phone only. We don't ask for an email or account.</p>
+              </div>
+              <!-- Dashboard state -->
+              <div class="plan-stage" id="pstage-dash" hidden>
+                <div class="plan-dash-count">
+                  <p class="plan-dash-num" id="pdash-days">0</p>
+                  <p class="plan-dash-unit" id="pdash-days-unit">days to go</p>
+                </div>
+                <div class="plan-stats">
+                  <div class="plan-stat">
+                    <p class="plan-stat-label">Target band</p>
+                    <p class="plan-stat-value" id="pdash-target">—</p>
+                  </div>
+                  <div class="plan-stat">
+                    <p class="plan-stat-label">Test type</p>
+                    <p class="plan-stat-value" id="pdash-type">—</p>
+                  </div>
+                  <div class="plan-stat">
+                    <p class="plan-stat-label">Exam date</p>
+                    <p class="plan-stat-value" id="pdash-date">—</p>
+                  </div>
+                </div>
+                <div class="plan-daily">
+                  <p class="plan-daily-label">Recommended daily effort</p>
+                  <p class="plan-daily-value"><strong id="pdash-minutes">20</strong><span class="plan-daily-unit">min / day</span></p>
+                  <p class="plan-daily-note" id="pdash-note"></p>
+                </div>
+                <button class="btn btn-ghost plan-edit-btn" type="button" id="plan-edit">Edit plan</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -240,28 +307,110 @@
       </div>
     </section>
 
-    <section id="how">
+    <section id="modes">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">How it works</span>
-          <h2>Three steps. That's it.</h2>
+          <span class="eyebrow">How you'll study</span>
+          <h2>Learn it, then sit it.</h2>
+          <p>Two modes in the app. Build skill in Practice, prove it in Exam.</p>
         </div>
-        <div class="steps">
-          <div class="step">
-            <span class="step-num">01</span>
-            <h3>Pick your exam date</h3>
-            <p>App ek realistic daily plan bana deta hai — kitne din bache hain, kaunse skills pe zyada time, sab calculate ho jaata hai.</p>
+        <div class="modes-grid">
+          <div class="mode-card">
+            <div class="mode-head">
+              <span class="mode-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M4 19V5a1 1 0 011-1h12l3 3v12a1 1 0 01-1 1H5a1 1 0 01-1-1z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9h6M8 13h8M8 17h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </span>
+              <h3>Practice mode</h3>
+            </div>
+            <p class="mode-sub">Build understanding. No pressure.</p>
+            <ul class="mode-list">
+              <li>No timer &mdash; work out why each answer is right</li>
+              <li>Hindi hints when you get stuck</li>
+              <li>Tap any word for a plain English meaning</li>
+              <li>Replay audio clips and read the transcript</li>
+            </ul>
           </div>
-          <div class="step">
-            <span class="step-num">02</span>
-            <h3>Roz 20 minute</h3>
-            <p>Short exercises — reading passage, listening clip, speaking cue, writing prompt. Jahaan atkoge, Hindi hint turant milega.</p>
+          <div class="mode-card mode-card--alt">
+            <div class="mode-head">
+              <span class="mode-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" width="22" height="22"><circle cx="12" cy="13" r="7" stroke="currentColor" stroke-width="2"/><path d="M12 10v4l2 1M9 3h6M12 6V3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </span>
+              <h3>Exam mode</h3>
+            </div>
+            <p class="mode-sub">Test day, but at home.</p>
+            <ul class="mode-list">
+              <li>Real timer &mdash; submits automatically at zero</li>
+              <li>Audio plays once &mdash; no pause, no replay</li>
+              <li>Close the tab, resume where you left off</li>
+              <li>Full band breakdown by section at the end</li>
+            </ul>
           </div>
-          <div class="step">
-            <span class="step-num">03</span>
-            <h3>Mock before exam</h3>
-            <p>Full-length mock tests, exact IELTS format mein. Weak spots dikhte hain — fix karo, dobara do. Exam day pe surprise nahi hoga.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="ielts-basics">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">If you're new to IELTS</span>
+          <h2>The exam in 60 seconds</h2>
+          <p>Four skills, one band. Here's what the test actually looks like.</p>
+        </div>
+        <div class="basics-grid">
+          <article class="basic">
+            <p class="basic-num" aria-hidden="true">01</p>
+            <h3>4 sections, ~2h 45min</h3>
+            <p>Listening 30 min, Reading 60 min, Writing 60 min, Speaking 11&ndash;14 min. Speaking is usually scheduled on a separate day.</p>
+          </article>
+          <article class="basic">
+            <p class="basic-num" aria-hidden="true">02</p>
+            <h3>Academic vs General Training</h3>
+            <p>Academic for university or professional registration. GT for immigration or work. Listening and Speaking are the same for both; Reading and Writing differ.</p>
+          </article>
+          <article class="basic">
+            <p class="basic-num" aria-hidden="true">03</p>
+            <h3>Band scale 0&ndash;9, in halves</h3>
+            <p>Each section gets a band from 0 to 9 in 0.5 steps. Your overall band is the average of the four, rounded to the nearest half (.25 rounds up to .5).</p>
+          </article>
+          <article class="basic">
+            <p class="basic-num" aria-hidden="true">04</p>
+            <h3>No pass or fail</h3>
+            <p>Universities, visas and employers set their own minimum. Band 6.5 opens most universities. Band 7+ opens the top ones and skilled migration.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="paraphrase">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Writing drill</span>
+          <h2>Paraphrase a sentence, 3 ways</h2>
+          <p>Band 7+ Writing needs rephrasing muscle. See the same idea rewritten by three techniques.</p>
+        </div>
+        <div class="paraphrase-card">
+          <div class="paraphrase-og">
+            <p class="paraphrase-og-label">Original</p>
+            <p class="paraphrase-og-text" id="pp-original">&mdash;</p>
           </div>
+          <div class="paraphrase-techs">
+            <div class="paraphrase-tech">
+              <p class="paraphrase-tech-label"><span class="paraphrase-tech-num">1</span> Synonym swap</p>
+              <p class="paraphrase-tech-text" id="pp-syn">&mdash;</p>
+              <p class="paraphrase-tech-hint">Replace key words with ones of similar meaning.</p>
+            </div>
+            <div class="paraphrase-tech">
+              <p class="paraphrase-tech-label"><span class="paraphrase-tech-num">2</span> Change voice</p>
+              <p class="paraphrase-tech-text" id="pp-voice">&mdash;</p>
+              <p class="paraphrase-tech-hint">Flip active to passive (or the other way round).</p>
+            </div>
+            <div class="paraphrase-tech">
+              <p class="paraphrase-tech-label"><span class="paraphrase-tech-num">3</span> Nominalise</p>
+              <p class="paraphrase-tech-text" id="pp-nom">&mdash;</p>
+              <p class="paraphrase-tech-hint">Turn the main verb into a noun and rebuild around it.</p>
+            </div>
+          </div>
+          <button class="btn btn-primary paraphrase-next" type="button" id="pp-next">Try another sentence</button>
         </div>
       </div>
     </section>
@@ -316,6 +465,7 @@
   </footer>
 
   <script src="js/quizzes.js?v=1"></script>
-  <script src="js/app.js?v=1"></script>
+  <script src="js/paraphrase.js?v=1"></script>
+  <script src="js/app.js?v=2"></script>
 </body>
 </html>
