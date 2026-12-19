@@ -4,8 +4,8 @@
   "description": "IELTS prep for Indian students. 20 minutes a day. In your language.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FBF4E8",
-  "theme_color": "#FBF4E8",
+  "background_color": "#FDF6EA",
+  "theme_color": "#FDF6EA",
   "icons": [
     {
       "src": "images/favicon.svg",
