@@ -34,14 +34,45 @@
   var $y = $('y'); if ($y) $y.textContent = new Date().getFullYear();
 
   // ---------------------------------------------------------------------
-  // Tool switcher (hero tabs: Band Calculator / Vocab Quiz)
+  // Mobile nav hamburger toggle
+  // ---------------------------------------------------------------------
+  (function () {
+    var btn = document.querySelector('.nav-toggle');
+    var nav = document.querySelector('.main-nav');
+    if (!btn || !nav) return;
+    function setOpen(open) {
+      nav.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.body.classList.toggle('nav-locked', open);
+    }
+    btn.addEventListener('click', function () {
+      setOpen(!nav.classList.contains('is-open'));
+    });
+    nav.addEventListener('click', function (e) {
+      // Any link click inside the nav closes the drawer on mobile.
+      if (e.target.closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setOpen(false);
+    });
+    document.addEventListener('click', function (e) {
+      if (!nav.classList.contains('is-open')) return;
+      if (e.target.closest('.main-nav') || e.target.closest('.nav-toggle')) return;
+      setOpen(false);
+    });
+  })();
+
+  // ---------------------------------------------------------------------
+  // Tool switcher (used on /tools/ — page with multiple tool tabs)
   // ---------------------------------------------------------------------
   (function () {
     var tabs = $$('.tool-tab');
+    if (!tabs.length) return;
     var panels = {};
     $$('.tool-panel').forEach(function (p) { panels[p.getAttribute('data-tool')] = p; });
 
     function setTool(name) {
+      if (!panels[name]) name = Object.keys(panels)[0];
       tabs.forEach(function (t) {
         var active = t.getAttribute('data-tool') === name;
         t.classList.toggle('is-active', active);
@@ -55,9 +86,12 @@
       t.addEventListener('click', function () { setTool(t.getAttribute('data-tool')); });
     });
 
-    var last = LS.get('overband.lastTool', 'calc');
-    if (last !== 'calc' && last !== 'quiz') last = 'calc';
-    setTool(last);
+    var last = LS.get('overband.lastTool', null);
+    // Deep-link: /tools/?tool=listen (or #listen) jumps to that tool.
+    var qp = new URLSearchParams(window.location.search);
+    var qtool = qp.get('tool') || (window.location.hash || '').replace(/^#/, '');
+    var want = qtool && panels[qtool] ? qtool : (last && panels[last]) ? last : Object.keys(panels)[0];
+    setTool(want);
   })();
 
   // ---------------------------------------------------------------------
@@ -120,6 +154,7 @@
 
     var mode = 'academic';
     var $l = $('calc-l'), $r = $('calc-r'), $w = $('calc-w'), $s = $('calc-s');
+    if (!$l || !$r || !$w || !$s) return;
     var $overall = $('calc-overall');
     var $lb = $('calc-lb'), $rb = $('calc-rb'), $wb = $('calc-wb'), $sb = $('calc-sb');
     var ctabs = $$('.calc-tab');
@@ -184,6 +219,7 @@
     var $picker = $('qstage-picker');
     var $live = $('qstage-live');
     var $review = $('qstage-review');
+    if (!$picker || !$live || !$review) return;
     var $topicsList = $('quiz-topics');
     var $liveTopic = $('qlive-topic');
     var $liveNum = $('qlive-num');
@@ -571,6 +607,7 @@
     var $partName = $('listen-part-name');
     var $partDesc = $('listen-part-desc');
     var $playBtn = $('listen-play');
+    if (!$playBtn) return;
     var $playLabel = $('listen-play-label');
     var $playIcon = $playBtn.querySelector('.listen-play-icon-play');
     var $pauseIcon = $playBtn.querySelector('.listen-play-icon-pause');

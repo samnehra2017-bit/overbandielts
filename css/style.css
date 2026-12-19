@@ -102,6 +102,58 @@ strong { color: var(--ink); font-weight: 600; }
   display: block; font-size: 0.6em; font-weight: 500; letter-spacing: 0.08em;
   color: var(--ink-mute); text-transform: uppercase; margin-top: 2px;
 }
+
+/* Multi-page top nav */
+.main-nav {
+  display: flex; align-items: center; gap: 4px;
+}
+.nav-link {
+  color: var(--ink-soft); font-size: 0.94rem; font-weight: 600;
+  padding: 8px 12px; border-radius: 999px;
+  text-decoration: none;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.nav-link:hover { color: var(--accent); background: var(--accent-tint); text-decoration: none; }
+.nav-link.is-active {
+  color: var(--accent); background: var(--accent-tint);
+}
+.nav-cta {
+  margin-left: 6px;
+  padding: 8px 16px; font-size: 0.9rem;
+}
+.nav-toggle {
+  appearance: none; border: 1px solid var(--border);
+  background: var(--surface); color: var(--ink);
+  width: 40px; height: 40px; border-radius: 10px;
+  display: none; align-items: center; justify-content: center;
+  cursor: pointer;
+}
+.nav-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+@media (max-width: 720px) {
+  .nav-toggle { display: inline-flex; }
+  .main-nav {
+    position: fixed; inset: 60px 14px auto 14px;
+    flex-direction: column; align-items: stretch; gap: 4px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 10px;
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-6px); opacity: 0; pointer-events: none;
+    transition: transform 0.18s ease, opacity 0.18s ease;
+  }
+  .main-nav.is-open {
+    transform: translateY(0); opacity: 1; pointer-events: auto;
+  }
+  .nav-link, .nav-cta {
+    width: 100%; text-align: center;
+    padding: 12px 14px; border-radius: 10px;
+    font-size: 1rem;
+  }
+  .nav-cta { margin-left: 0; margin-top: 6px; justify-content: center; }
+  body.nav-locked { overflow: hidden; }
+}
+
+/* Legacy support if any page still uses .nav-right (privacy/404) */
 .nav-right { display: flex; align-items: center; gap: 18px; }
 .nav-right a { color: var(--ink-soft); font-size: 0.95rem; }
 .nav-right a:hover { color: var(--accent); }
@@ -155,8 +207,9 @@ strong { color: var(--ink); font-weight: 600; }
   align-items: center;
 }
 .hero-visual {
-  display: flex; align-items: flex-start; justify-content: center;
+  display: flex; flex-direction: column; align-items: center;
   padding: 24px 0;
+  width: 100%;
 }
 
 /* Tool card wrapper (holds switcher + both tool panels) */
@@ -1034,6 +1087,94 @@ a:focus-visible, button:focus-visible, .btn:focus-visible {
   margin: 0; font-family: var(--font-display); font-size: 1.6rem;
   font-weight: 800; color: var(--bg); letter-spacing: -0.02em;
 }
+
+/* ---------- Multi-page layout: page-hero, page-outro ---------- */
+
+.page-hero {
+  padding: 48px 0 24px; text-align: center;
+}
+@media (min-width: 720px) { .page-hero { padding: 72px 0 32px; } }
+.page-eyebrow {
+  display: inline-block; font-size: 0.75rem; font-weight: 700;
+  color: var(--accent); background: var(--accent-tint);
+  padding: 6px 12px; border-radius: 999px;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  margin: 0 0 18px;
+}
+.page-title {
+  font-family: var(--font-display); font-size: clamp(1.8rem, 4.4vw, 2.6rem);
+  font-weight: 800; color: var(--ink); line-height: 1.15;
+  letter-spacing: -0.025em; margin: 0 0 14px;
+  max-width: 720px; margin-left: auto; margin-right: auto;
+}
+.page-sub {
+  font-size: clamp(1rem, 2.2vw, 1.15rem); color: var(--ink-soft);
+  max-width: 640px; margin: 0 auto; line-height: 1.5;
+}
+
+.page-outro {
+  padding: 24px 0 56px; text-align: center;
+}
+.page-outro-text {
+  font-size: 1rem; color: var(--ink-soft); margin: 0;
+}
+.page-outro-text a { color: var(--accent); font-weight: 700; }
+
+/* Tools page: centered tool card wrapper, with a 5-tab variant */
+.tool-container {
+  max-width: 720px; display: flex; flex-direction: column; align-items: center;
+}
+.tool-switcher--5 {
+  grid-template-columns: repeat(5, 1fr);
+  width: 100%;
+}
+.tool-switcher--5 .tool-tab {
+  font-size: 0.78rem; padding: 10px 4px; letter-spacing: -0.005em;
+}
+@media (max-width: 460px) {
+  .tool-switcher--5 .tool-tab { font-size: 0.72rem; padding: 10px 2px; }
+}
+
+/* Home page: tool card without switcher (just the calc preview) */
+.tool-card--home .tool-switcher { display: none; }
+.tool-more-link {
+  display: inline-block;
+  margin-top: 14px; text-align: center;
+  color: var(--accent); font-weight: 700; font-size: 0.92rem;
+  text-decoration: none;
+}
+.tool-more-link:hover { text-decoration: underline; }
+
+/* Paraphrase panel: head styling (when inside tool-panel) */
+.paraphrase-head { margin-bottom: 14px; }
+.paraphrase-eyebrow {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em;
+  color: var(--accent); text-transform: uppercase; margin: 0 0 4px;
+}
+.paraphrase-title {
+  font-family: var(--font-display); font-size: 1.15rem; font-weight: 700;
+  color: var(--ink); margin: 0 0 4px; line-height: 1.25; letter-spacing: -0.015em;
+}
+/* Shrink paraphrase inside a tool-card panel to match other tool panels */
+.tool-panel[data-tool="paraphrase"] .paraphrase-card {
+  padding: 0; background: transparent; border: 0; box-shadow: none; max-width: none;
+}
+.tool-panel[data-tool="paraphrase"] .paraphrase-og {
+  padding: 14px 16px; margin-bottom: 14px;
+}
+.tool-panel[data-tool="paraphrase"] .paraphrase-og-text { font-size: 1rem; }
+.tool-panel[data-tool="paraphrase"] .paraphrase-tech { padding: 12px 14px; }
+.tool-panel[data-tool="paraphrase"] .paraphrase-tech-text { font-size: 0.94rem; }
+
+/* Footer nav row */
+.footer-nav {
+  display: flex; gap: 18px; flex-wrap: wrap; justify-content: center;
+}
+.footer-nav a {
+  color: var(--ink-soft); font-size: 0.92rem; font-weight: 600;
+  text-decoration: none;
+}
+.footer-nav a:hover { color: var(--accent); }
 
 /* ---------- Reduced motion ---------- */
 

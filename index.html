@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>OverbandIELTS — IELTS prep for Indian students. 20 minutes a day.</title>
-  <meta name="description" content="IELTS prep built for Indian students. Listening, Reading, Writing, Speaking — in Hindi aur English. 20 minutes a day on your phone. Free to start.">
+  <title>OverbandIELTS — Free IELTS prep for Indian students.</title>
+  <meta name="description" content="Free IELTS tools built for Indian students — band score calculator, vocabulary quiz, listening samples, exam plan, paraphrase drill. Plus an Android app, if you want daily drills.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#FBF4E8">
   <link rel="canonical" href="https://overbandielts.com/">
 
-  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-  <link rel="apple-touch-icon" href="images/favicon.svg">
-  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="apple-touch-icon" href="/images/favicon.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
 
   <meta property="og:title" content="OverbandIELTS — IELTS prep for Indian students">
-  <meta property="og:description" content="20 minutes a day. 4 skills. In your language. Free to start.">
+  <meta property="og:description" content="Free IELTS tools for Indian students. Hindi + English help. No signup.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://overbandielts.com/">
   <meta property="og:image" content="https://overbandielts.com/images/og-image.svg">
@@ -22,14 +22,14 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="OverbandIELTS — IELTS prep for Indian students">
-  <meta name="twitter:description" content="20 minutes a day. 4 skills. In your language. Free to start.">
+  <meta name="twitter:description" content="Free IELTS tools and prep for Indian students. Hindi + English help. No signup.">
   <meta name="twitter:image" content="https://overbandielts.com/images/og-image.svg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="/css/style.css?v=8">
 
   <script type="application/ld+json">
   {
@@ -38,7 +38,7 @@
     "name": "OverbandIELTS",
     "url": "https://overbandielts.com",
     "logo": "https://overbandielts.com/images/favicon.svg",
-    "description": "IELTS preparation app for Indian students. Four skills, Hindi + English support, built by Rienvor.",
+    "description": "IELTS preparation tools and Android app for Indian students. Hindi + English support, built by Rienvor.",
     "founder": { "@type": "Person", "name": "Sameer Nehra" },
     "parentOrganization": { "@type": "Organization", "name": "Rienvor", "url": "https://rienvor.com" },
     "sameAs": [
@@ -66,15 +66,19 @@
 
   <header class="site-header">
     <div class="container header-row">
-      <a href="./" class="logo-link" aria-label="OverbandIELTS — Home">
+      <a href="/" class="logo-link" aria-label="OverbandIELTS — Home">
         <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="#3867E0" d="M4 42 L19 12 L24 20 L29 12 L44 42 Z"/></svg>
-        <span class="logo-wordmark">
-          overband<span style="color:var(--accent)">IELTS</span>
-        </span>
+        <span class="logo-wordmark">overband<span style="color:var(--accent)">IELTS</span></span>
       </a>
-      <nav class="nav-right" aria-label="Primary">
-        <a href="https://www.youtube.com/@overbandielts" target="_blank" rel="noopener">YouTube</a>
-        <a href="#get-the-app" class="btn btn-primary" style="padding:8px 16px;font-size:0.9rem">Get the app</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Primary">
+        <a href="/" class="nav-link is-active" aria-current="page">Home</a>
+        <a href="/tools/" class="nav-link">Tools</a>
+        <a href="/learn/" class="nav-link">Learn</a>
+        <a href="https://www.youtube.com/@overbandielts" target="_blank" rel="noopener" class="nav-link">YouTube</a>
+        <a href="#get-the-app" class="btn btn-primary nav-cta">Get the app</a>
       </nav>
     </div>
   </header>
@@ -84,41 +88,31 @@
     <section class="hero">
       <div class="container hero-wrap">
         <div>
-          <span class="hero-eyebrow">New · Android app</span>
+          <span class="hero-eyebrow">Free · Built for Indian students</span>
           <h1>Band 7 ka plan.<br><em>Roz 20 minute.</em></h1>
           <p class="hero-sub">
-            Free IELTS tools and prep for Indian students — <strong>band score calculator, practice questions, Hindi mein explanations.</strong> An Android app too, if you want daily drills.
+            IELTS prep tools you can actually use — <strong>band score calculator, vocabulary quizzes, listening samples, exam countdown.</strong> No signup, Hindi help, free. There's an Android app too.
           </p>
           <div class="hero-cta">
-            <a href="#get-the-app" class="btn btn-primary" aria-label="Get the OverbandIELTS Android app">
-              Get the app
+            <a href="/tools/" class="btn btn-primary" aria-label="See all free IELTS tools">
+              Try the tools
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a href="https://www.youtube.com/@overbandielts" target="_blank" rel="noopener" class="btn btn-ghost">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.3-1C16.2 3.6 12 3.6 12 3.6s-4.2 0-7.8.3c-.5 0-1.5 0-2.3 1-.7.7-.9 2.3-.9 2.3S.7 9 .7 10.9v1.8c0 1.8.3 3.7.3 3.7s.2 1.6.9 2.3c.9.9 2.1.9 2.6 1 1.9.2 8 .3 8 .3s4.2 0 7.8-.3c.5 0 1.5 0 2.3-1 .7-.7.9-2.3.9-2.3s.3-1.8.3-3.7V11c0-1.9-.3-3.8-.3-3.8zM9.7 14.6V8l5.5 3.3-5.5 3.3z"/></svg>
-              Watch on YouTube
-            </a>
+            <a href="#get-the-app" class="btn btn-ghost">Get the app</a>
           </div>
           <div class="hero-meta">
-            <span><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Free to start</span>
-            <span><svg viewBox="0 0 24 24" fill="none"><path d="M12 8v4l3 2M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> 20 min/day</span>
+            <span><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> No signup</span>
+            <span><svg viewBox="0 0 24 24" fill="none"><path d="M12 8v4l3 2M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Works offline</span>
             <span><svg viewBox="0 0 24 24" fill="none"><path d="M12 22s8-7 8-13a8 8 0 00-16 0c0 6 8 13 8 13z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="9" r="2.5" stroke="currentColor" stroke-width="2"/></svg> Made in India</span>
           </div>
         </div>
         <div class="hero-visual">
-          <div class="tool-card">
-            <div class="tool-switcher tool-switcher--4" role="tablist" aria-label="Pick a tool">
-              <button class="tool-tab is-active" type="button" role="tab" data-tool="calc" aria-selected="true">Calc</button>
-              <button class="tool-tab" type="button" role="tab" data-tool="quiz" aria-selected="false">Vocab</button>
-              <button class="tool-tab" type="button" role="tab" data-tool="listen" aria-selected="false">Listening</button>
-              <button class="tool-tab" type="button" role="tab" data-tool="plan" aria-selected="false">Plan</button>
-            </div>
-
-            <!-- Band calculator panel -->
+          <div class="tool-card tool-card--home">
+            <!-- Band calculator panel (home preview) -->
             <div class="tool-panel" data-tool="calc" role="tabpanel">
               <div class="calc-head">
-                <p class="calc-eyebrow">Mock test ka raw score dalo</p>
-                <h2 id="calc-title" class="calc-title">Estimate your overall band</h2>
+                <p class="calc-eyebrow">Try it first — Band calculator</p>
+                <h2 id="calc-title" class="calc-title">Enter your mock-test score</h2>
               </div>
               <div class="calc-tabs" role="tablist" aria-label="Test type">
                 <button class="calc-tab is-active" type="button" role="tab" data-mode="academic" aria-selected="true">Academic</button>
@@ -153,155 +147,8 @@
                 </p>
               </div>
             </div>
-
-            <!-- Vocab quiz panel -->
-            <div class="tool-panel" data-tool="quiz" role="tabpanel" hidden>
-              <!-- Topic picker -->
-              <div class="quiz-stage" id="qstage-picker">
-                <div class="quiz-head">
-                  <p class="quiz-eyebrow">12 topics · 7 questions each</p>
-                  <h2 class="quiz-title">Pick a topic to start</h2>
-                  <p class="quiz-sub">Instant feedback. End of quiz shows meanings and example sentences for every word.</p>
-                </div>
-                <ul class="quiz-topics" id="quiz-topics"></ul>
-              </div>
-              <!-- Live quiz -->
-              <div class="quiz-stage" id="qstage-live" hidden>
-                <div class="quiz-live-head">
-                  <button class="quiz-back" type="button" id="qlive-back" aria-label="Back to topics">&larr; Topics</button>
-                  <span class="quiz-live-topic" id="qlive-topic"></span>
-                </div>
-                <div class="quiz-progress">
-                  <span class="quiz-progress-text"><span id="qlive-num">1</span> / 7</span>
-                  <div class="quiz-bar" aria-hidden="true"><div class="quiz-bar-fill" id="qlive-bar"></div></div>
-                </div>
-                <p class="quiz-question" id="qlive-question"></p>
-                <div class="quiz-options" id="qlive-options" role="group" aria-label="Answer choices"></div>
-              </div>
-              <!-- Review -->
-              <div class="quiz-stage" id="qstage-review" hidden>
-                <div class="quiz-review-head">
-                  <p class="quiz-review-eyebrow">Review &amp; learn</p>
-                  <p class="quiz-review-score">You got <strong id="qreview-correct">0 / 7</strong></p>
-                </div>
-                <div class="quiz-review-list" id="qreview-list"></div>
-                <div class="quiz-review-cta">
-                  <button class="btn btn-ghost" type="button" id="qreview-topics">Pick another topic</button>
-                  <button class="btn btn-primary" type="button" id="qreview-next">Try next quiz &rarr;</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Exam Plan panel -->
-            <div class="tool-panel" data-tool="plan" role="tabpanel" hidden>
-              <!-- Setup state -->
-              <div class="plan-stage" id="pstage-setup">
-                <div class="plan-head">
-                  <p class="plan-eyebrow">Set your goal</p>
-                  <h2 class="plan-title">3 things. We'll track the countdown.</h2>
-                </div>
-                <div class="plan-field">
-                  <label class="plan-field-label" for="plan-date">Exam date</label>
-                  <input class="plan-input" type="date" id="plan-date">
-                </div>
-                <div class="plan-field">
-                  <label class="plan-field-label" for="plan-target">Target band (overall)</label>
-                  <select class="plan-input" id="plan-target">
-                    <option>5.0</option><option>5.5</option><option>6.0</option>
-                    <option selected>6.5</option>
-                    <option>7.0</option><option>7.5</option><option>8.0</option>
-                    <option>8.5</option><option>9.0</option>
-                  </select>
-                </div>
-                <div class="plan-field">
-                  <span class="plan-field-label">Test type</span>
-                  <div class="plan-radio-group" role="radiogroup" aria-label="Test type">
-                    <label class="plan-radio">
-                      <input type="radio" name="plan-type" value="academic" checked>
-                      <span>Academic</span>
-                    </label>
-                    <label class="plan-radio">
-                      <input type="radio" name="plan-type" value="gt">
-                      <span>General Training</span>
-                    </label>
-                  </div>
-                </div>
-                <button class="btn btn-primary plan-save-btn" type="button" id="plan-save">Save my plan</button>
-                <p class="plan-note">Saved on your phone only. We don't ask for an email or account.</p>
-              </div>
-              <!-- Dashboard state -->
-              <div class="plan-stage" id="pstage-dash" hidden>
-                <div class="plan-dash-count">
-                  <p class="plan-dash-num" id="pdash-days">0</p>
-                  <p class="plan-dash-unit" id="pdash-days-unit">days to go</p>
-                </div>
-                <div class="plan-stats">
-                  <div class="plan-stat">
-                    <p class="plan-stat-label">Target band</p>
-                    <p class="plan-stat-value" id="pdash-target">—</p>
-                  </div>
-                  <div class="plan-stat">
-                    <p class="plan-stat-label">Test type</p>
-                    <p class="plan-stat-value" id="pdash-type">—</p>
-                  </div>
-                  <div class="plan-stat">
-                    <p class="plan-stat-label">Exam date</p>
-                    <p class="plan-stat-value" id="pdash-date">—</p>
-                  </div>
-                </div>
-                <div class="plan-daily">
-                  <p class="plan-daily-label">Recommended daily effort</p>
-                  <p class="plan-daily-value"><strong id="pdash-minutes">20</strong><span class="plan-daily-unit">min / day</span></p>
-                  <p class="plan-daily-note" id="pdash-note"></p>
-                </div>
-                <button class="btn btn-ghost plan-edit-btn" type="button" id="plan-edit">Edit plan</button>
-              </div>
-            </div>
-
-            <!-- Listening panel -->
-            <div class="tool-panel" data-tool="listen" role="tabpanel" hidden>
-              <div class="listen-head">
-                <p class="listen-eyebrow">Listening sample</p>
-                <h2 class="listen-title">4 parts, like the real test</h2>
-              </div>
-              <div class="listen-parts" role="tablist" aria-label="Listening parts">
-                <button class="listen-part is-active" type="button" role="tab" data-part="0" aria-selected="true">Part 1</button>
-                <button class="listen-part" type="button" role="tab" data-part="1" aria-selected="false">Part 2</button>
-                <button class="listen-part" type="button" role="tab" data-part="2" aria-selected="false">Part 3</button>
-                <button class="listen-part" type="button" role="tab" data-part="3" aria-selected="false">Part 4</button>
-              </div>
-              <div class="listen-info">
-                <p class="listen-part-name" id="listen-part-name">\u2014</p>
-                <p class="listen-part-desc" id="listen-part-desc">\u2014</p>
-              </div>
-              <div class="listen-player">
-                <button class="listen-play" type="button" id="listen-play" aria-label="Play">
-                  <svg class="listen-play-icon-play" viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M8 5v14l11-7z"/></svg>
-                  <svg class="listen-play-icon-pause" viewBox="0 0 24 24" fill="currentColor" width="18" height="18" hidden><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
-                  <span class="listen-play-label" id="listen-play-label">Play</span>
-                </button>
-                <button class="listen-replay" type="button" id="listen-replay" aria-label="Replay from start">
-                  <svg viewBox="0 0 24 24" fill="none" width="16" height="16"><path d="M4 12a8 8 0 018-8c3 0 5.6 1.7 7 4.2M20 4v5h-5M20 12a8 8 0 01-8 8 8 8 0 01-7-4.2M4 20v-5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </button>
-                <div class="listen-speeds" role="group" aria-label="Playback speed">
-                  <button class="listen-speed" type="button" data-rate="0.85">0.85x</button>
-                  <button class="listen-speed is-active" type="button" data-rate="1">1x</button>
-                  <button class="listen-speed" type="button" data-rate="1.15">1.15x</button>
-                </div>
-              </div>
-              <p class="listen-status" id="listen-status">Browser voice. Press Play, then answer below.</p>
-              <ol class="listen-questions" id="listen-questions"></ol>
-              <div class="listen-actions">
-                <button class="btn btn-primary listen-submit" type="button" id="listen-submit">Check answers</button>
-                <button class="listen-transcript-btn" type="button" id="listen-transcript-btn" aria-expanded="false">Show transcript</button>
-              </div>
-              <div class="listen-transcript" id="listen-transcript" hidden></div>
-              <div class="listen-result" id="listen-result" hidden>
-                <p class="listen-result-label">Score</p>
-                <p class="listen-result-score" id="listen-result-score">\u2014</p>
-              </div>
-            </div>
           </div>
+          <a href="/tools/" class="tool-more-link">4 more tools in Tools &rarr;</a>
         </div>
       </div>
     </section>
@@ -352,111 +199,6 @@
       </div>
     </section>
 
-    <section id="learn">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Know the test</span>
-          <h2>What IELTS is, and how we study it.</h2>
-        </div>
-        <div class="learn-tabs" role="tablist" aria-label="Learn tabs">
-          <button class="learn-tab is-active" type="button" role="tab" data-learn="basics" aria-selected="true">The exam in 60 seconds</button>
-          <button class="learn-tab" type="button" role="tab" data-learn="modes" aria-selected="false">How you&rsquo;ll study</button>
-        </div>
-        <div class="learn-panel" data-learn="basics">
-          <div class="basics-grid">
-            <article class="basic">
-              <p class="basic-num" aria-hidden="true">01</p>
-              <h3>4 sections, ~2h 45min</h3>
-              <p>Listening 30 min, Reading 60 min, Writing 60 min, Speaking 11&ndash;14 min. Speaking is usually scheduled on a separate day.</p>
-            </article>
-            <article class="basic">
-              <p class="basic-num" aria-hidden="true">02</p>
-              <h3>Academic vs General Training</h3>
-              <p>Academic for university or professional registration. GT for immigration or work. Listening and Speaking are the same for both; Reading and Writing differ.</p>
-            </article>
-            <article class="basic">
-              <p class="basic-num" aria-hidden="true">03</p>
-              <h3>Band scale 0&ndash;9, in halves</h3>
-              <p>Each section gets a band from 0 to 9 in 0.5 steps. Your overall band is the average of the four, rounded to the nearest half (.25 rounds up to .5).</p>
-            </article>
-            <article class="basic">
-              <p class="basic-num" aria-hidden="true">04</p>
-              <h3>No pass or fail</h3>
-              <p>Universities, visas and employers set their own minimum. Band 6.5 opens most universities. Band 7+ opens the top ones and skilled migration.</p>
-            </article>
-          </div>
-        </div>
-        <div class="learn-panel" data-learn="modes" hidden>
-          <div class="modes-grid">
-            <div class="mode-card">
-              <div class="mode-head">
-                <span class="mode-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M4 19V5a1 1 0 011-1h12l3 3v12a1 1 0 01-1 1H5a1 1 0 01-1-1z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9h6M8 13h8M8 17h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-                </span>
-                <h3>Practice mode</h3>
-              </div>
-              <p class="mode-sub">Build understanding. No pressure.</p>
-              <ul class="mode-list">
-                <li>No timer &mdash; work out why each answer is right</li>
-                <li>Hindi hints when you get stuck</li>
-                <li>Tap any word for a plain English meaning</li>
-                <li>Replay audio clips and read the transcript</li>
-              </ul>
-            </div>
-            <div class="mode-card mode-card--alt">
-              <div class="mode-head">
-                <span class="mode-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" width="22" height="22"><circle cx="12" cy="13" r="7" stroke="currentColor" stroke-width="2"/><path d="M12 10v4l2 1M9 3h6M12 6V3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-                </span>
-                <h3>Exam mode</h3>
-              </div>
-              <p class="mode-sub">Test day, but at home.</p>
-              <ul class="mode-list">
-                <li>Real timer &mdash; submits automatically at zero</li>
-                <li>Audio plays once &mdash; no pause, no replay</li>
-                <li>Close the tab, resume where you left off</li>
-                <li>Full band breakdown by section at the end</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="paraphrase">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Writing drill</span>
-          <h2>Paraphrase a sentence, 3 ways</h2>
-          <p>Band 7+ Writing needs rephrasing muscle. See the same idea rewritten by three techniques.</p>
-        </div>
-        <div class="paraphrase-card">
-          <div class="paraphrase-og">
-            <p class="paraphrase-og-label">Original</p>
-            <p class="paraphrase-og-text" id="pp-original">&mdash;</p>
-          </div>
-          <div class="paraphrase-techs">
-            <div class="paraphrase-tech">
-              <p class="paraphrase-tech-label"><span class="paraphrase-tech-num">1</span> Synonym swap</p>
-              <p class="paraphrase-tech-text" id="pp-syn">&mdash;</p>
-              <p class="paraphrase-tech-hint">Replace key words with ones of similar meaning.</p>
-            </div>
-            <div class="paraphrase-tech">
-              <p class="paraphrase-tech-label"><span class="paraphrase-tech-num">2</span> Change voice</p>
-              <p class="paraphrase-tech-text" id="pp-voice">&mdash;</p>
-              <p class="paraphrase-tech-hint">Flip active to passive (or the other way round).</p>
-            </div>
-            <div class="paraphrase-tech">
-              <p class="paraphrase-tech-label"><span class="paraphrase-tech-num">3</span> Nominalise</p>
-              <p class="paraphrase-tech-text" id="pp-nom">&mdash;</p>
-              <p class="paraphrase-tech-hint">Turn the main verb into a noun and rebuild around it.</p>
-            </div>
-          </div>
-          <button class="btn btn-primary paraphrase-next" type="button" id="pp-next">Try another sentence</button>
-        </div>
-      </div>
-    </section>
-
     <section id="get-the-app">
       <div class="container">
         <div class="cta-block">
@@ -479,12 +221,18 @@
     <div class="container">
       <div class="footer-inner">
         <div class="footer-brand">
-          <a href="./" class="logo-link" aria-label="OverbandIELTS — Home">
+          <a href="/" class="logo-link" aria-label="OverbandIELTS — Home">
             <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="#3867E0" d="M4 42 L19 12 L24 20 L29 12 L44 42 Z"/></svg>
             <span class="logo-wordmark">overband<span style="color:var(--accent)">IELTS</span></span>
           </a>
           <p>IELTS prep for Indian students. Made by Rienvor.</p>
         </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="/">Home</a>
+          <a href="/tools/">Tools</a>
+          <a href="/learn/">Learn</a>
+          <a href="/privacy.html">Privacy</a>
+        </nav>
         <div class="footer-social" aria-label="Follow OverbandIELTS">
           <a href="https://www.youtube.com/@overbandielts" target="_blank" rel="noopener" aria-label="YouTube">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.3-1C16.2 3.6 12 3.6 12 3.6s-4.2 0-7.8.3c-.5 0-1.5 0-2.3 1-.7.7-.9 2.3-.9 2.3S.7 9 .7 10.9v1.8c0 1.8.3 3.7.3 3.7s.2 1.6.9 2.3c.9.9 2.1.9 2.6 1 1.9.2 8 .3 8 .3s4.2 0 7.8-.3c.5 0 1.5 0 2.3-1 .7-.7.9-2.3.9-2.3s.3-1.8.3-3.7V11c0-1.9-.3-3.8-.3-3.8zM9.7 14.6V8l5.5 3.3-5.5 3.3z"/></svg>
@@ -499,16 +247,10 @@
       </div>
       <div class="footer-legal">
         <p>&copy; <span id="y">2026</span> Rienvor · OverbandIELTS</p>
-        <nav aria-label="Legal">
-          <a href="privacy.html">Privacy</a>
-        </nav>
       </div>
     </div>
   </footer>
 
-  <script src="js/quizzes.js?v=1"></script>
-  <script src="js/paraphrase.js?v=1"></script>
-  <script src="js/listening.js?v=1"></script>
-  <script src="js/app.js?v=3"></script>
+  <script src="/js/app.js?v=4"></script>
 </body>
 </html>
