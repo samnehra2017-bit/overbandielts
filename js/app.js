@@ -83,7 +83,15 @@
     }
 
     tabs.forEach(function (t) {
-      t.addEventListener('click', function () { setTool(t.getAttribute('data-tool')); });
+      t.addEventListener('click', function () {
+        setTool(t.getAttribute('data-tool'));
+        // If the clicked control is a card in the tool grid (not an inline tab),
+        // smooth-scroll the active tool into view below.
+        if (t.classList.contains('tool-pick')) {
+          var area = document.getElementById('tool-area');
+          if (area) area.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
     });
 
     var last = LS.get('overband.lastTool', null);

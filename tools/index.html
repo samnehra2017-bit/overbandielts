@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/css/style.css?v=10">
+  <link rel="stylesheet" href="/css/style.css?v=11">
 </head>
 <body>
 
@@ -57,16 +57,41 @@
       </div>
     </section>
 
+    <section id="tool-grid-section">
+      <div class="container">
+        <div class="tool-grid" role="tablist" aria-label="Pick a tool">
+          <button class="tool-pick tool-tab is-active" type="button" role="tab" data-tool="calc" aria-selected="true">
+            <span class="tool-pick-icon"><svg viewBox="0 0 24 24" fill="none" width="22" height="22"><rect x="4" y="3" width="16" height="18" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 7h8M8 11h3M13 11h3M8 15h3M13 15h3M8 19h3M13 19h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <h3 class="tool-pick-title">Band calculator</h3>
+            <p class="tool-pick-desc">Raw mock score to overall band, Academic or GT.</p>
+          </button>
+          <button class="tool-pick tool-tab" type="button" role="tab" data-tool="quiz" aria-selected="false">
+            <span class="tool-pick-icon"><svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M12 2L2 7v10l10 5 10-5V7L12 2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 22V12M2 7l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+            <h3 class="tool-pick-title">Vocab quiz</h3>
+            <p class="tool-pick-desc">12 IELTS topics, 7 Qs each, meanings on review.</p>
+          </button>
+          <button class="tool-pick tool-tab" type="button" role="tab" data-tool="listen" aria-selected="false">
+            <span class="tool-pick-icon"><svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M3 11v2a9 9 0 0018 0v-2M12 19v3M8 22h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="9" y="3" width="6" height="12" rx="3" stroke="currentColor" stroke-width="2"/></svg></span>
+            <h3 class="tool-pick-title">Listening</h3>
+            <p class="tool-pick-desc">4 IELTS parts, browser voice, MCQs + transcript.</p>
+          </button>
+          <button class="tool-pick tool-tab" type="button" role="tab" data-tool="plan" aria-selected="false">
+            <span class="tool-pick-icon"><svg viewBox="0 0 24 24" fill="none" width="22" height="22"><rect x="3" y="4" width="18" height="17" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 2v4M16 2v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <h3 class="tool-pick-title">Exam plan</h3>
+            <p class="tool-pick-desc">Pick a date, see countdown + daily minutes.</p>
+          </button>
+          <button class="tool-pick tool-tab" type="button" role="tab" data-tool="paraphrase" aria-selected="false">
+            <span class="tool-pick-icon"><svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 15l3 2-3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3 class="tool-pick-title">Paraphrase</h3>
+            <p class="tool-pick-desc">One sentence, three rewrite techniques, side-by-side.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
     <section id="tool-area">
       <div class="container tool-container">
         <div class="tool-card">
-          <div class="tool-switcher tool-switcher--5" role="tablist" aria-label="Pick a tool">
-            <button class="tool-tab is-active" type="button" role="tab" data-tool="calc" aria-selected="true">Calc</button>
-            <button class="tool-tab" type="button" role="tab" data-tool="quiz" aria-selected="false">Vocab</button>
-            <button class="tool-tab" type="button" role="tab" data-tool="listen" aria-selected="false">Listening</button>
-            <button class="tool-tab" type="button" role="tab" data-tool="plan" aria-selected="false">Plan</button>
-            <button class="tool-tab" type="button" role="tab" data-tool="paraphrase" aria-selected="false">Paraphrase</button>
-          </div>
 
           <!-- Band calculator panel -->
           <div class="tool-panel" data-tool="calc" role="tabpanel">
@@ -318,6 +343,6 @@
   <script src="/js/quizzes.js?v=1"></script>
   <script src="/js/paraphrase.js?v=1"></script>
   <script src="/js/listening.js?v=1"></script>
-  <script src="/js/app.js?v=4"></script>
+  <script src="/js/app.js?v=5"></script>
 </body>
 </html>
