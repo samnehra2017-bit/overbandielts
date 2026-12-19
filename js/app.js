@@ -527,4 +527,255 @@
     $nextBtn.addEventListener('click', next);
     render();
   })();
+
+  // ---------------------------------------------------------------------
+  // Learn section tabs (The exam in 60 seconds / How you'll study)
+  // ---------------------------------------------------------------------
+  (function () {
+    var tabs = $$('.learn-tab');
+    if (!tabs.length) return;
+    var panels = $$('.learn-panel');
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        var key = t.getAttribute('data-learn');
+        tabs.forEach(function (tt) {
+          var active = tt === t;
+          tt.classList.toggle('is-active', active);
+          tt.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        panels.forEach(function (p) { p.hidden = p.getAttribute('data-learn') !== key; });
+      });
+    });
+  })();
+
+  // ---------------------------------------------------------------------
+  // Listening sample (TTS player + 4 IELTS Parts + MCQ + transcript)
+  // ---------------------------------------------------------------------
+  (function () {
+    var parts = window.OB_LISTENING || [];
+    if (!parts.length) return;
+    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+      var warn = $('listen-status');
+      if (warn) warn.textContent = 'Your browser doesn\u2019t support text-to-speech. Try the latest Chrome, Edge or Safari.';
+      return;
+    }
+
+    var state = {
+      partIdx: 0,
+      rate: 1,
+      isPlaying: false,
+      picks: [],
+      voices: { main: null, alt: null, third: null }
+    };
+
+    var $partName = $('listen-part-name');
+    var $partDesc = $('listen-part-desc');
+    var $playBtn = $('listen-play');
+    var $playLabel = $('listen-play-label');
+    var $playIcon = $playBtn.querySelector('.listen-play-icon-play');
+    var $pauseIcon = $playBtn.querySelector('.listen-play-icon-pause');
+    var $replayBtn = $('listen-replay');
+    var $status = $('listen-status');
+    var $questions = $('listen-questions');
+    var $submitBtn = $('listen-submit');
+    var $transcriptBtn = $('listen-transcript-btn');
+    var $transcript = $('listen-transcript');
+    var $result = $('listen-result');
+    var $resultScore = $('listen-result-score');
+    var partTabs = $$('.listen-part');
+    var speedBtns = $$('.listen-speed');
+
+    function synth() { return window.speechSynthesis; }
+
+    function pickVoices() {
+      var all = synth().getVoices();
+      if (!all || !all.length) return;
+      // Prefer English voices. Try to pick 3 that sound different for the 3 possible speakers.
+      var en = all.filter(function (v) { return /^en(-|_|$)/i.test(v.lang); });
+      var pool = en.length ? en : all;
+      state.voices.main = pool[0] || null;
+      state.voices.alt  = pool[1 % pool.length] || state.voices.main;
+      state.voices.third = pool[2 % pool.length] || state.voices.alt;
+    }
+    // Voice list may load asynchronously in Chrome.
+    pickVoices();
+    if (synth().onvoiceschanged !== undefined) {
+      synth().addEventListener('voiceschanged', pickVoices);
+    }
+
+    function voiceForSpeaker(speakerName, speakersList) {
+      var idx = speakersList.indexOf(speakerName);
+      if (idx <= 0) return state.voices.main;
+      if (idx === 1) return state.voices.alt;
+      return state.voices.third;
+    }
+
+    function stopPlayback() {
+      try { synth().cancel(); } catch (e) {}
+      state.isPlaying = false;
+      setPlayButton(false);
+      $status.textContent = 'Stopped. Press Play to start over.';
+    }
+
+    function setPlayButton(playing) {
+      $playIcon.hidden = !!playing;
+      $pauseIcon.hidden = !playing;
+      $playLabel.textContent = playing ? 'Pause' : 'Play';
+      $playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+    }
+
+    function playFromStart() {
+      var part = parts[state.partIdx];
+      stopPlayback();
+      var remaining = part.dialogue.slice();
+      var total = remaining.length;
+      state.isPlaying = true;
+      setPlayButton(true);
+      $status.textContent = 'Playing \u2014 line 1 of ' + total + '.';
+      remaining.forEach(function (line, i) {
+        var u = new SpeechSynthesisUtterance(line.text);
+        u.rate = state.rate;
+        u.pitch = 1;
+        var voice = voiceForSpeaker(line.speaker, part.speakers);
+        if (voice) { u.voice = voice; u.lang = voice.lang || 'en-US'; }
+        else { u.lang = 'en-US'; }
+        u.onstart = function () { $status.textContent = 'Playing \u2014 line ' + (i + 1) + ' of ' + total + '.'; };
+        if (i === remaining.length - 1) {
+          u.onend = function () {
+            state.isPlaying = false;
+            setPlayButton(false);
+            $status.textContent = 'Finished. Answer the questions and press Check.';
+          };
+        }
+        synth().speak(u);
+      });
+    }
+
+    function togglePlayPause() {
+      if (!state.isPlaying) { playFromStart(); return; }
+      if (synth().paused) { synth().resume(); $status.textContent = 'Resumed.'; setPlayButton(true); }
+      else { synth().pause(); $status.textContent = 'Paused.'; setPlayButton(false); }
+    }
+
+    function renderQuestions() {
+      var part = parts[state.partIdx];
+      state.picks = new Array(part.questions.length).fill(null);
+      var html = '';
+      part.questions.forEach(function (q, qi) {
+        html += '<li class="listen-q" data-qi="' + qi + '">';
+        html += '<p class="listen-q-text">' + escapeHtml(q.q) + '</p>';
+        html += '<div class="listen-q-opts">';
+        q.options.forEach(function (opt, oi) {
+          var id = 'lq' + state.partIdx + '_' + qi + '_' + oi;
+          html += '<label class="listen-q-opt" for="' + id + '">';
+          html += '<input type="radio" name="lq' + state.partIdx + '_' + qi + '" value="' + oi + '" id="' + id + '">';
+          html += '<span>' + escapeHtml(opt) + '</span>';
+          html += '</label>';
+        });
+        html += '</div>';
+        html += '</li>';
+      });
+      $questions.innerHTML = html;
+      $$('.listen-q-opt input', $questions).forEach(function (inp) {
+        inp.addEventListener('change', function () {
+          var qi = parseInt(inp.closest('.listen-q').getAttribute('data-qi'), 10);
+          state.picks[qi] = parseInt(inp.value, 10);
+        });
+      });
+    }
+
+    function renderTranscript() {
+      var part = parts[state.partIdx];
+      var html = '';
+      part.dialogue.forEach(function (line) {
+        html += '<p class="listen-tr-line">';
+        if (part.speakers.length > 1) {
+          html += '<strong class="listen-tr-sp">' + escapeHtml(line.speaker) + ':</strong> ';
+        }
+        html += escapeHtml(line.text);
+        html += '</p>';
+      });
+      $transcript.innerHTML = html;
+    }
+
+    function showPart(idx) {
+      state.partIdx = idx;
+      stopPlayback();
+      var part = parts[idx];
+      $partName.textContent = 'Part ' + part.partNum + ' \u2014 ' + part.partName;
+      $partDesc.textContent = part.desc;
+      $status.textContent = 'Press Play to start.';
+      renderQuestions();
+      renderTranscript();
+      $transcript.hidden = true;
+      $transcriptBtn.textContent = 'Show transcript';
+      $transcriptBtn.setAttribute('aria-expanded', 'false');
+      $result.hidden = true;
+      partTabs.forEach(function (t) {
+        var active = parseInt(t.getAttribute('data-part'), 10) === idx;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    }
+
+    function submit() {
+      var part = parts[state.partIdx];
+      var correct = 0;
+      state.picks.forEach(function (p, qi) {
+        if (p != null && p === part.questions[qi].answer) correct++;
+      });
+      $resultScore.textContent = correct + ' / ' + part.questions.length;
+      $result.hidden = false;
+      // Mark each option visually
+      $$('.listen-q', $questions).forEach(function (q, qi) {
+        var ans = part.questions[qi].answer;
+        var pick = state.picks[qi];
+        $$('.listen-q-opt', q).forEach(function (opt, oi) {
+          opt.classList.remove('is-correct', 'is-wrong', 'is-picked');
+          if (oi === ans) opt.classList.add('is-correct');
+          if (oi === pick && pick !== ans) opt.classList.add('is-wrong');
+          if (oi === pick) opt.classList.add('is-picked');
+        });
+      });
+      // Nudge transcript open after checking
+      if ($transcript.hidden) {
+        $transcript.hidden = false;
+        $transcriptBtn.textContent = 'Hide transcript';
+        $transcriptBtn.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    // Wire events
+    partTabs.forEach(function (t) {
+      t.addEventListener('click', function () { showPart(parseInt(t.getAttribute('data-part'), 10)); });
+    });
+    speedBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.rate = parseFloat(b.getAttribute('data-rate')) || 1;
+        speedBtns.forEach(function (bb) { bb.classList.toggle('is-active', bb === b); });
+        if (state.isPlaying) playFromStart();
+      });
+    });
+    $playBtn.addEventListener('click', togglePlayPause);
+    $replayBtn.addEventListener('click', playFromStart);
+    $submitBtn.addEventListener('click', submit);
+    $transcriptBtn.addEventListener('click', function () {
+      var hidden = $transcript.hidden;
+      $transcript.hidden = !hidden;
+      $transcriptBtn.textContent = hidden ? 'Hide transcript' : 'Show transcript';
+      $transcriptBtn.setAttribute('aria-expanded', hidden ? 'true' : 'false');
+    });
+
+    // Stop TTS when the tab is hidden or user switches tools.
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden && state.isPlaying) stopPlayback();
+    });
+    $$('.tool-tab').forEach(function (t) {
+      t.addEventListener('click', function () {
+        if (t.getAttribute('data-tool') !== 'listen' && state.isPlaying) stopPlayback();
+      });
+    });
+
+    showPart(0);
+  })();
 })();

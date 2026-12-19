@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=7">
 
   <script type="application/ld+json">
   {
@@ -107,10 +107,11 @@
         </div>
         <div class="hero-visual">
           <div class="tool-card">
-            <div class="tool-switcher tool-switcher--3" role="tablist" aria-label="Pick a tool">
-              <button class="tool-tab is-active" type="button" role="tab" data-tool="calc" aria-selected="true">Band Calc</button>
-              <button class="tool-tab" type="button" role="tab" data-tool="quiz" aria-selected="false">Vocab Quiz</button>
-              <button class="tool-tab" type="button" role="tab" data-tool="plan" aria-selected="false">Exam Plan</button>
+            <div class="tool-switcher tool-switcher--4" role="tablist" aria-label="Pick a tool">
+              <button class="tool-tab is-active" type="button" role="tab" data-tool="calc" aria-selected="true">Calc</button>
+              <button class="tool-tab" type="button" role="tab" data-tool="quiz" aria-selected="false">Vocab</button>
+              <button class="tool-tab" type="button" role="tab" data-tool="listen" aria-selected="false">Listening</button>
+              <button class="tool-tab" type="button" role="tab" data-tool="plan" aria-selected="false">Plan</button>
             </div>
 
             <!-- Band calculator panel -->
@@ -256,6 +257,50 @@
                 <button class="btn btn-ghost plan-edit-btn" type="button" id="plan-edit">Edit plan</button>
               </div>
             </div>
+
+            <!-- Listening panel -->
+            <div class="tool-panel" data-tool="listen" role="tabpanel" hidden>
+              <div class="listen-head">
+                <p class="listen-eyebrow">Listening sample</p>
+                <h2 class="listen-title">4 parts, like the real test</h2>
+              </div>
+              <div class="listen-parts" role="tablist" aria-label="Listening parts">
+                <button class="listen-part is-active" type="button" role="tab" data-part="0" aria-selected="true">Part 1</button>
+                <button class="listen-part" type="button" role="tab" data-part="1" aria-selected="false">Part 2</button>
+                <button class="listen-part" type="button" role="tab" data-part="2" aria-selected="false">Part 3</button>
+                <button class="listen-part" type="button" role="tab" data-part="3" aria-selected="false">Part 4</button>
+              </div>
+              <div class="listen-info">
+                <p class="listen-part-name" id="listen-part-name">\u2014</p>
+                <p class="listen-part-desc" id="listen-part-desc">\u2014</p>
+              </div>
+              <div class="listen-player">
+                <button class="listen-play" type="button" id="listen-play" aria-label="Play">
+                  <svg class="listen-play-icon-play" viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M8 5v14l11-7z"/></svg>
+                  <svg class="listen-play-icon-pause" viewBox="0 0 24 24" fill="currentColor" width="18" height="18" hidden><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+                  <span class="listen-play-label" id="listen-play-label">Play</span>
+                </button>
+                <button class="listen-replay" type="button" id="listen-replay" aria-label="Replay from start">
+                  <svg viewBox="0 0 24 24" fill="none" width="16" height="16"><path d="M4 12a8 8 0 018-8c3 0 5.6 1.7 7 4.2M20 4v5h-5M20 12a8 8 0 01-8 8 8 8 0 01-7-4.2M4 20v-5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="listen-speeds" role="group" aria-label="Playback speed">
+                  <button class="listen-speed" type="button" data-rate="0.85">0.85x</button>
+                  <button class="listen-speed is-active" type="button" data-rate="1">1x</button>
+                  <button class="listen-speed" type="button" data-rate="1.15">1.15x</button>
+                </div>
+              </div>
+              <p class="listen-status" id="listen-status">Browser voice. Press Play, then answer below.</p>
+              <ol class="listen-questions" id="listen-questions"></ol>
+              <div class="listen-actions">
+                <button class="btn btn-primary listen-submit" type="button" id="listen-submit">Check answers</button>
+                <button class="listen-transcript-btn" type="button" id="listen-transcript-btn" aria-expanded="false">Show transcript</button>
+              </div>
+              <div class="listen-transcript" id="listen-transcript" hidden></div>
+              <div class="listen-result" id="listen-result" hidden>
+                <p class="listen-result-label">Score</p>
+                <p class="listen-result-score" id="listen-result-score">\u2014</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -307,76 +352,73 @@
       </div>
     </section>
 
-    <section id="modes">
+    <section id="learn">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">How you'll study</span>
-          <h2>Learn it, then sit it.</h2>
-          <p>Two modes in the app. Build skill in Practice, prove it in Exam.</p>
+          <span class="eyebrow">Know the test</span>
+          <h2>What IELTS is, and how we study it.</h2>
         </div>
-        <div class="modes-grid">
-          <div class="mode-card">
-            <div class="mode-head">
-              <span class="mode-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M4 19V5a1 1 0 011-1h12l3 3v12a1 1 0 01-1 1H5a1 1 0 01-1-1z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9h6M8 13h8M8 17h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              </span>
-              <h3>Practice mode</h3>
-            </div>
-            <p class="mode-sub">Build understanding. No pressure.</p>
-            <ul class="mode-list">
-              <li>No timer &mdash; work out why each answer is right</li>
-              <li>Hindi hints when you get stuck</li>
-              <li>Tap any word for a plain English meaning</li>
-              <li>Replay audio clips and read the transcript</li>
-            </ul>
-          </div>
-          <div class="mode-card mode-card--alt">
-            <div class="mode-head">
-              <span class="mode-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" width="22" height="22"><circle cx="12" cy="13" r="7" stroke="currentColor" stroke-width="2"/><path d="M12 10v4l2 1M9 3h6M12 6V3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              </span>
-              <h3>Exam mode</h3>
-            </div>
-            <p class="mode-sub">Test day, but at home.</p>
-            <ul class="mode-list">
-              <li>Real timer &mdash; submits automatically at zero</li>
-              <li>Audio plays once &mdash; no pause, no replay</li>
-              <li>Close the tab, resume where you left off</li>
-              <li>Full band breakdown by section at the end</li>
-            </ul>
+        <div class="learn-tabs" role="tablist" aria-label="Learn tabs">
+          <button class="learn-tab is-active" type="button" role="tab" data-learn="basics" aria-selected="true">The exam in 60 seconds</button>
+          <button class="learn-tab" type="button" role="tab" data-learn="modes" aria-selected="false">How you&rsquo;ll study</button>
+        </div>
+        <div class="learn-panel" data-learn="basics">
+          <div class="basics-grid">
+            <article class="basic">
+              <p class="basic-num" aria-hidden="true">01</p>
+              <h3>4 sections, ~2h 45min</h3>
+              <p>Listening 30 min, Reading 60 min, Writing 60 min, Speaking 11&ndash;14 min. Speaking is usually scheduled on a separate day.</p>
+            </article>
+            <article class="basic">
+              <p class="basic-num" aria-hidden="true">02</p>
+              <h3>Academic vs General Training</h3>
+              <p>Academic for university or professional registration. GT for immigration or work. Listening and Speaking are the same for both; Reading and Writing differ.</p>
+            </article>
+            <article class="basic">
+              <p class="basic-num" aria-hidden="true">03</p>
+              <h3>Band scale 0&ndash;9, in halves</h3>
+              <p>Each section gets a band from 0 to 9 in 0.5 steps. Your overall band is the average of the four, rounded to the nearest half (.25 rounds up to .5).</p>
+            </article>
+            <article class="basic">
+              <p class="basic-num" aria-hidden="true">04</p>
+              <h3>No pass or fail</h3>
+              <p>Universities, visas and employers set their own minimum. Band 6.5 opens most universities. Band 7+ opens the top ones and skilled migration.</p>
+            </article>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section id="ielts-basics">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">If you're new to IELTS</span>
-          <h2>The exam in 60 seconds</h2>
-          <p>Four skills, one band. Here's what the test actually looks like.</p>
-        </div>
-        <div class="basics-grid">
-          <article class="basic">
-            <p class="basic-num" aria-hidden="true">01</p>
-            <h3>4 sections, ~2h 45min</h3>
-            <p>Listening 30 min, Reading 60 min, Writing 60 min, Speaking 11&ndash;14 min. Speaking is usually scheduled on a separate day.</p>
-          </article>
-          <article class="basic">
-            <p class="basic-num" aria-hidden="true">02</p>
-            <h3>Academic vs General Training</h3>
-            <p>Academic for university or professional registration. GT for immigration or work. Listening and Speaking are the same for both; Reading and Writing differ.</p>
-          </article>
-          <article class="basic">
-            <p class="basic-num" aria-hidden="true">03</p>
-            <h3>Band scale 0&ndash;9, in halves</h3>
-            <p>Each section gets a band from 0 to 9 in 0.5 steps. Your overall band is the average of the four, rounded to the nearest half (.25 rounds up to .5).</p>
-          </article>
-          <article class="basic">
-            <p class="basic-num" aria-hidden="true">04</p>
-            <h3>No pass or fail</h3>
-            <p>Universities, visas and employers set their own minimum. Band 6.5 opens most universities. Band 7+ opens the top ones and skilled migration.</p>
-          </article>
+        <div class="learn-panel" data-learn="modes" hidden>
+          <div class="modes-grid">
+            <div class="mode-card">
+              <div class="mode-head">
+                <span class="mode-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M4 19V5a1 1 0 011-1h12l3 3v12a1 1 0 01-1 1H5a1 1 0 01-1-1z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9h6M8 13h8M8 17h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </span>
+                <h3>Practice mode</h3>
+              </div>
+              <p class="mode-sub">Build understanding. No pressure.</p>
+              <ul class="mode-list">
+                <li>No timer &mdash; work out why each answer is right</li>
+                <li>Hindi hints when you get stuck</li>
+                <li>Tap any word for a plain English meaning</li>
+                <li>Replay audio clips and read the transcript</li>
+              </ul>
+            </div>
+            <div class="mode-card mode-card--alt">
+              <div class="mode-head">
+                <span class="mode-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" width="22" height="22"><circle cx="12" cy="13" r="7" stroke="currentColor" stroke-width="2"/><path d="M12 10v4l2 1M9 3h6M12 6V3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </span>
+                <h3>Exam mode</h3>
+              </div>
+              <p class="mode-sub">Test day, but at home.</p>
+              <ul class="mode-list">
+                <li>Real timer &mdash; submits automatically at zero</li>
+                <li>Audio plays once &mdash; no pause, no replay</li>
+                <li>Close the tab, resume where you left off</li>
+                <li>Full band breakdown by section at the end</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -466,6 +508,7 @@
 
   <script src="js/quizzes.js?v=1"></script>
   <script src="js/paraphrase.js?v=1"></script>
-  <script src="js/app.js?v=2"></script>
+  <script src="js/listening.js?v=1"></script>
+  <script src="js/app.js?v=3"></script>
 </body>
 </html>
