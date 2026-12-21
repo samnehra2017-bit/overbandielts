@@ -1,0 +1,61 @@
+# OverbandIELTS
+
+> Free IELTS preparation for Indian students: band score calculator, vocabulary quiz, Listening samples and paraphrase drills on the web, plus an Android app (OverbandIELTS, package com.rienvor.overbandielts) that covers all four skills — Listening, Reading, Writing, Speaking — with a daily session built around your exam date and your weakest skill. Hindi + English help, no signup. Built by Rienvor (independent developer, India). Not affiliated with British Council, IDP or Cambridge.
+
+Last updated: 2026-12-21
+
+## About
+- Independent IELTS prep site and Android app.
+- Operated by Rienvor (Sameer Nehra, India). Contact: samnehra2017@gmail.com.
+- Site: https://overbandielts.com/ (Cloudflare Pages; also mirrored at https://samnehra2017-bit.github.io/overbandielts/).
+- Android app pre-launch (closed testing 2027). YouTube: https://www.youtube.com/@overbandielts · Instagram: https://www.instagram.com/overbandielts
+- "Free" means free: no signup, no email collection, no hidden paywall in the site tools.
+
+## What's on the site
+
+### Landing + app
+- [Home](https://overbandielts.com/): overview, band calculator preview, instructor note, app pre-launch CTA
+- [Privacy policy](https://overbandielts.com/privacy.html): how data is handled in the app and on the site
+
+### Free tools (no signup)
+- [All tools](https://overbandielts.com/tools/): band calculator, vocabulary quiz, Listening sample, exam countdown, paraphrase drill
+- Band calculator: Academic and General Training raw-score to overall band
+- Vocabulary quiz: twelve IELTS topics, seven questions each, instant meanings and examples
+- Listening sample: full IELTS format — Section 1 (social), Section 2 (monologue), Section 3 (educational), Section 4 (academic lecture) — with questions
+- Exam countdown: enter your exam date, get a daily reminder of what to focus on
+- Paraphrase drill: rebuild sentences for Writing Task 2
+
+### Learn (study guides)
+- [Learn hub](https://overbandielts.com/learn/): 60-second exam overview, Practice vs Exam modes, IELTS myths, Writing Task 2 template, Band 6.5 → 7 jump, Speaking Part 2 in 2 minutes
+- [IELTS tips: strategies for every section](https://overbandielts.com/learn/ielts-tips.html): time-management, question-type techniques, test-day plan
+- [IELTS Listening guide](https://overbandielts.com/learn/ielts-listening.html): formats, question types, prediction, note-taking, transfer rules
+- [IELTS Reading guide](https://overbandielts.com/learn/ielts-reading.html): skim/scan, Academic vs General passages, True/False/Not Given, matching, timing
+- [IELTS Writing guide](https://overbandielts.com/learn/ielts-writing.html): Task 1 (Academic and General), Task 2, structure, band criteria, idea banks
+- [IELTS Speaking guide](https://overbandielts.com/learn/ielts-speaking.html): Parts 1, 2, 3, fluency vs accuracy, cue-card timing, extension techniques
+- [IELTS Academic module](https://overbandielts.com/learn/ielts-academic.html): university-bound preparation, differences from General
+- [IELTS General Training module](https://overbandielts.com/learn/ielts-general-training.html): migration-bound preparation, letter and essay task formats
+- [IELTS band scores explained](https://overbandielts.com/learn/band-scores.html): the 0-9 scale, how overall is rounded, what Band 6/6.5/7/7.5 look like
+- [Common IELTS mistakes](https://overbandielts.com/learn/common-mistakes.html): what costs the most marks and how to avoid it
+- [OverbandIELTS FAQ](https://overbandielts.com/learn/faq.html): preparation time, test fees, device needs, retake rules
+
+## Android app (OverbandIELTS)
+- Package: com.rienvor.overbandielts
+- Four-skill coverage (Listening, Reading, Writing, Speaking) with original content
+- No AI marking — Band 6 / 7 / 8 model answers + band-criteria self-checks instead
+- Optional "Submit for review": sends a writing or speaking sample over WhatsApp to the teacher (free, 4 writing + 4 speaking per week per user, feedback within 48h on weekdays)
+- On-device speech recognition for pace/pauses only; recordings never uploaded by the app
+- English + Hindi explanations; interface in English
+- Works offline after install
+- Planned pricing (India): Free with ads · Premium ₹99/month · Premium lifetime ₹999
+- Android 8.0+. Pre-launch; closed testing opens 2027.
+
+## About IELTS (short)
+- 0-9 band scale per skill, overall averaged and rounded to nearest half-band
+- Two modules: Academic (university / professional) and General Training (migration / work)
+- Four papers: Listening (40q, ~30 min + transfer), Reading (40q, 60 min), Writing (60 min / 2 tasks), Speaking (11-14 min with a human examiner)
+- Book directly with British Council or IDP. India fee ~INR 17,000. Results valid 2 years. One Skill Retake available at many centres.
+
+## Contact
+- Email: samnehra2017@gmail.com
+- WhatsApp (teacher review only): +91 99910 38214
+- Publisher: Rienvor (independent, India)

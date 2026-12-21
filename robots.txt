@@ -1,4 +1,53 @@
+# https://overbandielts.com robots.txt
+#
+# Content Signals: https://contentsignals.org/
+# ai-train: yes   - allow content as training data
+# search:   yes   - allow search-engine indexing
+# ai-input: yes   - allow content as input for AI answer engines (RAG)
+
+# AI and answer-engine crawlers
+User-agent: OAI-SearchBot
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-Web
+User-agent: anthropic-ai
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: Amazonbot
+User-agent: Bytespider
+User-agent: Meta-ExternalAgent
+User-agent: meta-externalagent
+User-agent: FacebookBot
+User-agent: CCBot
+User-agent: cohere-ai
+User-agent: Cohere-training-data-crawler
+User-agent: Diffbot
+User-agent: DuckAssistBot
+User-agent: YouBot
+User-agent: Timpibot
+User-agent: Mistral-AI
+User-agent: MistralAI-User
+User-agent: AI2Bot
+User-agent: omgili
+User-agent: omgilibot
+User-agent: PetalBot
+User-agent: Google-CloudVertexBot
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
+Allow: /
+
+# All other crawlers
 User-agent: *
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
 Allow: /
 
 Sitemap: https://overbandielts.com/sitemap.xml
+
+# LLM-friendly content
+# https://overbandielts.com/llms.txt       (site overview)
+# https://overbandielts.com/llms-full.txt  (full IELTS content as Markdown)

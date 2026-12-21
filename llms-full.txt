@@ -1,0 +1,238 @@
+# OverbandIELTS — full site content for LLMs
+
+> Free IELTS preparation for Indian students. Published by Rienvor (independent developer, India). Site: https://overbandielts.com/. Not affiliated with British Council, IDP or Cambridge University Press & Assessment.
+
+Last updated: 2026-12-21
+
+---
+
+## IELTS exam format (summary)
+
+- Listening: 40 questions / 4 recordings / ~30 min audio / played once. Same for Academic and General Training.
+- Reading: 40 questions / 60 minutes. Academic = 3 long passages. General Training = 5 short-to-long texts.
+- Writing: 60 minutes / 2 tasks. Task 1 = 150+ words (Academic: chart description. General: letter). Task 2 = 250+ word essay (same for both).
+- Speaking: 11–14 minutes with a human examiner. Part 1 interview, Part 2 cue-card long turn, Part 3 discussion.
+- Scoring: 0–9 per skill, overall averaged and rounded to nearest half-band (.25 rounds up to .5, .75 rounds up to next whole).
+
+---
+
+## Core strategy for every section
+
+- Listening: read the next set of questions in every pause. Predict the answer type for each gap (time, number, place, job).
+- Reading: read questions first, then skim the passage. Answer in order. Trust paraphrase — the answer is rarely a word-for-word match.
+- Writing: 3–5 minutes planning on paper before writing. A clear position in Task 2 and a clear overview in Task 1 Academic are the two highest-leverage sentences in the exam.
+- Speaking: extend every answer. Direct answer + reason + example + alternative view. Never one sentence.
+
+---
+
+## IELTS Listening
+
+### Format
+Section 1: everyday conversation, form completion. Section 2: everyday monologue, map or MCQ. Section 3: educational conversation with up to 4 speakers. Section 4: academic lecture, note completion.
+
+### Question types
+Multiple choice (one or two answers), matching, plan/map/diagram labelling, form/note/table/flow-chart/summary completion, sentence completion, short-answer questions.
+
+### Core tips
+- Read ahead; predict answer type; move on if you miss one.
+- Watch word limits ("NO MORE THAN TWO WORDS").
+- Spelling counts. Plurals matter — if the context is plural, write the plural.
+- Transfer carefully on the paper test (10 minutes, pencil only).
+- Train with multiple accents (British, Australian, American, New Zealand, Canadian).
+
+### Approximate raw-to-band
+39-40 = 9.0 · 37-38 = 8.5 · 35-36 = 8.0 · 32-34 = 7.5 · 30-31 = 7.0 · 26-29 = 6.5 · 23-25 = 6.0 · 18-22 = 5.5.
+
+---
+
+## IELTS Reading
+
+### Format
+- Academic: 3 long passages (700-1000 words each) from journals, newspapers, non-specialist books. 60 minutes, 40 questions.
+- General Training: Section 1 (short everyday texts), Section 2 (work-related), Section 3 (one longer general-interest text). 60 minutes, 40 questions.
+
+### Question types
+Multiple choice, matching headings, matching information to paragraphs, matching features, matching sentence endings, sentence/note/table/flow-chart/summary completion, short-answer, diagram labelling, True/False/Not Given, Yes/No/Not Given.
+
+### True/False/Not Given rule
+True = passage agrees. False = passage actively contradicts. Not Given = passage does not say either way. If you have to infer, use outside knowledge or guess — it is Not Given.
+
+### Timing
+- Academic: 20 minutes per passage.
+- General: 15/15/30 minutes.
+- Never leave answers blank; guess in the last minute.
+
+### Approximate raw-to-band
+Academic: 30/40 ≈ 7.0 · 35/40 ≈ 8.0. General Training (tougher): 34/40 ≈ 7.0.
+
+---
+
+## IELTS Writing
+
+### Format
+Task 1 (150+ words, 20 min) + Task 2 (250+ words, 40 min) in 60 minutes.
+- Academic Task 1: describe a chart/graph/table/map/process.
+- General Task 1: write a letter (formal / semi-formal / informal).
+- Task 2 (both modules): essay.
+
+### Four band criteria (each 25%)
+1. Task Response / Task Achievement
+2. Coherence and Cohesion
+3. Lexical Resource
+4. Grammatical Range and Accuracy
+
+Task 2 is worth twice as much as Task 1 in your overall Writing band.
+
+### Task 1 Academic structure
+1. Paraphrase the question (1 sentence).
+2. Overview (1-2 sentences, 2-3 biggest features of the data — the single highest-leverage sentence).
+3. Body paragraph 1 (one group of data in detail).
+4. Body paragraph 2 (the other group).
+
+Vocabulary: rose sharply, fell steadily, remained flat, peaked at, overtook, accounted for, a tenfold increase.
+
+### Task 1 General Training structure
+Open with purpose (1 sentence) → 1 paragraph per bullet in the prompt → polite close.
+- Formal: "Dear Sir or Madam" … "Yours faithfully".
+- Semi-formal: "Dear Mr Patel" … "Yours sincerely".
+- Informal: "Dear Priya" … "Best wishes".
+
+### Task 2 structure (4 paragraphs)
+1. Intro (~45 words): paraphrase + clear position.
+2. Body 1 (~90 words): topic sentence, explain, example, implication.
+3. Body 2 (~90 words): same shape, different point.
+4. Conclusion (~35 words): restate position, no new ideas.
+
+### Sub-types
+Opinion (agree/disagree) · Discussion (both views) · Problem/solution · Advantages/disadvantages · Two-part question.
+
+### Mistakes that cost the most
+- No position in Task 2.
+- No overview in Task 1 Academic (caps Task Achievement at Band 5).
+- Memorised openers ("Nowadays, in this modern world of today…").
+- Over-linking ("Firstly, Secondly, Moreover…").
+- Going under the word count.
+- Running out of time on Task 2 because Task 1 took 35 minutes.
+
+---
+
+## IELTS Speaking
+
+### Format
+11-14 minutes with a human examiner (face-to-face or video). Same for Academic and General Training.
+- Part 1 (4-5 min): familiar topics (home, work, hobbies, food).
+- Part 2 (3-4 min): cue card. 1 min prep + 1-2 min speaking.
+- Part 3 (4-5 min): discussion tied to Part 2 topic, broader and more abstract.
+
+### Four band criteria (each 25%)
+1. Fluency and Coherence
+2. Lexical Resource
+3. Grammatical Range and Accuracy
+4. Pronunciation (NOT accent)
+
+### Extension formula
+Direct answer → reason → example → alternative view or feeling. Apply to every answer in every part.
+
+### Part 2 cue-card tips
+- Pick quickly (15 seconds). Topic does not have to be true.
+- Note keywords (not sentences), including tenses you want to use and fancy vocabulary you want to drop in.
+- Add one point beyond the bullets ("and what it taught me").
+- Speak for the full 2 minutes.
+
+### Part 3 language
+Hedging (I would say, broadly speaking, it depends on), comparison (compared to ten years ago), causation (which has led to), counterweighing (having said that, on the other hand).
+
+### Pronunciation facts
+- Any accent accepted. Indian, Nigerian, Chinese, Arabic etc. can all reach Band 9.
+- Word stress, sentence stress and intonation matter more than individual sounds.
+
+### Mistakes that cost the most
+- One-sentence Part 1 answers.
+- Memorised answers (examiners spot them in 2 seconds, penalised under Fluency).
+- Reading from Part 2 notes.
+- Mumbling and flat intonation.
+- Filler words every sentence (um, like, basically).
+
+---
+
+## Band scores (0-9)
+
+- 9: Expert
+- 8: Very good
+- 7: Good — competitive master's, most professional registration, higher migration points
+- 6: Competent — most undergraduate programmes
+- 5: Modest
+- 4: Limited
+- 3: Extremely limited
+- 2: Intermittent
+- 1: Non-user
+- 0: Did not attempt
+
+Overall = average of 4 skills, rounded: .25 rounds up to .5; .75 rounds up to next whole.
+
+Writing Task 2 is weighted twice as much as Task 1 in the Writing band.
+
+---
+
+## Academic vs General Training
+
+- Listening and Speaking: identical.
+- Reading: Academic has 3 long academic passages. General has 5 shorter everyday / workplace / general-interest texts (tougher raw-to-band conversion).
+- Writing Task 1: Academic = chart/graph/map description. General = letter.
+- Writing Task 2: identical essay task.
+
+Pick based on purpose: Academic for university or professional registration; General Training for migration, work, family visas.
+
+---
+
+## IELTS exam logistics
+
+- Price in India (2026): ~INR 17,000, booked with British Council or IDP.
+- Results valid 2 years.
+- No retake limit. One Skill Retake available at many centres (re-sit one skill within 60 days).
+- No electronic devices at the desk (smartwatches included).
+- Pencil only on Listening and Reading answer sheets.
+- No dictionary, no notes.
+- Water in a clear unlabelled bottle is allowed.
+- Paper and computer-delivered are the same test, same marking, same score. Speaking is always with a human examiner.
+
+---
+
+## Bands commonly asked for by country / purpose
+
+### University admissions
+- UK: 6.0 overall / 5.5 each (standard UG); 6.5 / 6.0 each (standard PG); 7.0 / 6.5 each (competitive master's, law, medicine).
+- Australia and New Zealand: 6.5 overall / 6.0 each; medicine and law 7.0+.
+- Canada: 6.5 / 6.0 each; some 7.0.
+- USA: 6.5 or 7.0 at most selective programmes (accepted alongside TOEFL).
+
+### Migration / work (General Training)
+- Australia skilled migration: 6.0 each minimum ("Competent"); extra points for 7.0 or 8.0 across all four.
+- Canada Express Entry: CLB 7 (IELTS 6.0 each) minimum; CLB 9 (7.0 each except Listening 8.0) = significant points.
+- New Zealand skilled migrant: 6.5 overall typical.
+- UK work and family visas: B1 (~4.0 each) or B2 (~5.5); varies by route.
+
+---
+
+## OverbandIELTS app — key facts
+
+- Package: com.rienvor.overbandielts
+- Android 8.0+, English + Hindi
+- Tabs: Today / Skills / Review / Progress
+- Every skill page follows the same 4 steps: Understand the paper → Learn → Practise → Test yourself
+- Lesson / Practice / Test / Review naming across all skills
+- Exam order: Listening → Reading → Writing → Speaking
+- Teacher review over WhatsApp: 4 writing + 4 speaking submissions/week/user, free, feedback within 48h on weekdays
+- Pricing (planned): Free with ads · Premium ₹99/month · Premium lifetime ₹999
+- Works offline after install. No account needed. Study data stays on the device.
+- Pre-launch; closed testing opens 2027.
+
+---
+
+## Contact
+
+- Email: samnehra2017@gmail.com
+- WhatsApp (IELTS teacher review only): +91 99910 38214
+- YouTube: https://www.youtube.com/@overbandielts
+- Instagram: https://www.instagram.com/overbandielts
+- Publisher: Rienvor (independent, India)
